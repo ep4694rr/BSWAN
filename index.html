@@ -1,0 +1,5928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>BSWAN HOME - Capital Planning Manager</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --primary-light: #3b82f6;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-900);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessibility - Skip to main content */
+.skip-to-main {
+  position: absolute;
+  left: -9999px;
+  z-index: 9999;
+  padding: 0.75rem 1.5rem;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.skip-to-main:focus {
+  left: 1rem;
+  top: 1rem;
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header / Navbar */
+.app-header {
+  background: white;
+  border-bottom: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.app-title h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.app-title p {
+  font-size: 0.875rem;
+  color: var(--gray-500);
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Priority Analysis Section */
+.priority-analysis-section {
+  margin: 2rem 0;
+}
+
+.priority-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Filter Section */
+.filter-section {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-200);
+  margin-bottom: 2rem;
+}
+
+.filter-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.filter-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  flex: 1;
+  min-width: 180px;
+}
+
+.filter-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filter-input,
+.filter-select {
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--gray-300);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  background: white;
+  transition: all 0.2s;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.filter-input::placeholder {
+  color: var(--gray-400);
+}
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.filter-count {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gray-600);
+  white-space: nowrap;
+  padding: 0.625rem 1rem;
+  background: var(--gray-100);
+  border-radius: 6px;
+}
+
+.filter-count span {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.trade-item.filtered-hidden {
+  display: none !important;
+}
+
+.project-card.all-filtered {
+  opacity: 0.5;
+}
+
+.analysis-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-200);
+}
+
+.analysis-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--gray-100);
+}
+
+.priority-bars, .condition-bars, .system-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8125rem;
+}
+
+.bar-label {
+  font-weight: 600;
+  color: var(--gray-700);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.bar-value {
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.bar-track {
+  height: 28px;
+  background: var(--gray-100);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  transition: width 0.3s ease;
+  min-width: fit-content;
+}
+
+.bar-fill.empty {
+  background: var(--gray-200);
+  color: var(--gray-500);
+}
+
+.timeline-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.timeline-item {
+  padding: 0.75rem;
+  background: var(--gray-50);
+  border-radius: 8px;
+  border-left: 4px solid;
+}
+
+.timeline-item.urgent {
+  border-left-color: #ef4444;
+  background: #fef2f2;
+}
+
+.timeline-item.high {
+  border-left-color: #f97316;
+  background: #fff7ed;
+}
+
+.timeline-item.medium {
+  border-left-color: #eab308;
+  background: #fefce8;
+}
+
+.timeline-item.low {
+  border-left-color: #10b981;
+  background: #f0fdf4;
+}
+
+.timeline-header {
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin-bottom: 0.375rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.timeline-details {
+  font-size: 0.8125rem;
+  color: var(--gray-600);
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--gray-700);
+  border: 1px solid var(--gray-300);
+}
+
+.btn-secondary:hover {
+  background: var(--gray-50);
+  border-color: var(--gray-400);
+}
+
+.btn-icon {
+  padding: 0.5rem;
+  border-radius: 6px;
+  background: var(--gray-100);
+  color: var(--gray-600);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-icon:hover {
+  background: var(--gray-200);
+  color: var(--gray-900);
+}
+
+.btn-icon-small {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background: var(--gray-100);
+  color: var(--gray-600);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon-small:hover {
+  background: var(--gray-200);
+  color: var(--gray-900);
+  transform: translateY(-1px);
+}
+
+.btn-icon-white {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-icon-white:hover {
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 3rem;
+  height: 3rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.back-to-top.visible {
+  display: flex;
+  opacity: 1;
+}
+
+.back-to-top:hover {
+  background: var(--primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.back-to-top:active {
+  transform: translateY(-1px);
+}
+
+/* Main Content */
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  width: 100%;
+  flex: 1;
+}
+
+/* Dashboard Stats */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-200);
+  transition: all 0.2s;
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 0.75rem;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--gray-900);
+  margin-bottom: 0.5rem;
+}
+
+.stat-detail {
+  font-size: 0.875rem;
+  color: var(--gray-500);
+  font-weight: 500;
+}
+
+.stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.badge-success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.badge-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.priority-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid;
+}
+
+.priority-mini-badge.urgent {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.priority-mini-badge.high {
+  background: #fed7aa;
+  color: #9a3412;
+  border-color: #fdba74;
+}
+
+.priority-mini-badge.medium {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fde047;
+}
+
+.priority-mini-badge.low {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #6ee7b7;
+}
+
+/* Allocation Bar */
+.allocation-section {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-200);
+  margin-bottom: 2rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.section-description {
+  font-size: 0.875rem;
+  color: var(--gray-500);
+  margin-top: 0.25rem;
+}
+
+.allocation-bar-wrapper {
+  background: var(--gray-100);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.allocation-bar {
+  display: flex;
+  height: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1rem;
+}
+
+.allocation-segment {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: white;
+  transition: filter 0.15s ease;
+  cursor: pointer;
+  border-right: 2px solid rgba(255, 255, 255, 0.3);
+  will-change: flex;
+}
+
+.allocation-segment:last-child {
+  border-right: none;
+}
+
+.allocation-segment:hover {
+  filter: brightness(1.1);
+}
+
+.segment-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.segment-percentage {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.segment-amount {
+  font-size: 0.875rem;
+  opacity: 0.95;
+}
+
+.segment-handle {
+  position: absolute;
+  right: -10px;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  background: rgba(255, 255, 255, 0.6);
+  cursor: ew-resize;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.segment-handle:hover {
+  background: rgba(255, 255, 255, 0.9);
+  width: 24px;
+  right: -12px;
+}
+
+.handle-grip {
+  width: 4px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 2px;
+}
+
+.property-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.property-mini-card {
+  background: var(--gray-50);
+  border-radius: 8px;
+  padding: 1rem;
+  border: 1px solid var(--gray-200);
+}
+
+.property-mini-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.property-mini-name {
+  font-weight: 700;
+  color: var(--gray-900);
+  font-size: 0.875rem;
+}
+
+.property-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.mini-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-stat-label {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.mini-stat-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+/* Projects Section */
+.projects-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.project-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.project-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.project-card.over-budget {
+  border-color: var(--danger);
+  border-width: 2px;
+}
+
+.project-header {
+  background: linear-gradient(135deg, var(--gray-800), var(--gray-700));
+  padding: 1.5rem;
+  color: white;
+}
+
+.project-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.project-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.project-address {
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+
+.project-allocation-badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  text-align: right;
+}
+
+.allocation-percentage {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.allocation-amount {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  margin-top: 0.25rem;
+}
+
+.project-quick-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.quick-stat {
+  text-align: center;
+}
+
+.quick-stat-label {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-bottom: 0.25rem;
+}
+
+.quick-stat-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.project-body {
+  padding: 1.5rem;
+}
+
+.trades-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.trades-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.trade-item {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  transition: all 0.2s;
+  cursor: pointer;
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.trade-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--trade-color);
+  border-radius: 8px 0 0 8px;
+}
+
+.trade-item:hover {
+  background: white;
+  box-shadow: var(--shadow);
+  transform: translateX(2px);
+}
+
+.trade-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+}
+
+.trade-info {
+  flex: 1;
+}
+
+.trade-name {
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.trade-description {
+  font-size: 0.8125rem;
+  color: var(--gray-600);
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+.trade-basis {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  font-style: italic;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.trade-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 4px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.trade-amount-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.trade-amount {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--gray-900);
+}
+
+.trade-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: 4px;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--gray-300);
+  color: var(--gray-600);
+}
+
+.btn-ghost:hover {
+  background: var(--gray-100);
+  border-color: var(--gray-400);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+  border: none;
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+}
+
+.project-summary {
+  background: var(--gray-100);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1.5rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+.summary-row.total {
+  border-top: 2px solid var(--gray-300);
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.summary-label {
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
+.summary-value {
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.summary-value.positive {
+  color: var(--success);
+}
+
+.summary-value.negative {
+  color: var(--danger);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-overlay.active {
+  display: flex;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: white;
+  border-radius: 16px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--gray-200);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: none;
+  background: var(--gray-100);
+  color: var(--gray-600);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  transition: all 0.2s;
+}
+
+.modal-close:hover {
+  background: var(--gray-200);
+  color: var(--gray-900);
+}
+
+.modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  max-height: calc(90vh - 180px);
+}
+
+.modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--gray-200);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 0.5rem;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  transition: all 0.2s;
+  background: white;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+.form-hint {
+  font-size: 0.8125rem;
+  color: var(--gray-500);
+  margin-top: 0.25rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .projects-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    padding: 0.75rem 1rem;
+  }
+  
+  .app-title h1 {
+    font-size: 1rem;
+  }
+  
+  .app-title p {
+    display: none;
+  }
+  
+  .app-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  
+  .header-actions {
+    gap: 0.5rem;
+  }
+  
+  .btn span:not(.emoji-icon) {
+    display: none;
+  }
+  
+  .btn {
+    padding: 0.5rem;
+  }
+  
+  /* Back to top button on mobile */
+  .back-to-top {
+    bottom: 1rem;
+    right: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.25rem;
+  }
+  
+  .main-content {
+    padding: 1rem;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .stat-card {
+    padding: 1rem;
+  }
+  
+  .stat-value {
+    font-size: 1.5rem;
+  }
+  
+  .allocation-section {
+    padding: 1rem;
+  }
+  
+  .section-title {
+    font-size: 1rem;
+  }
+  
+  .allocation-bar-wrapper {
+    padding: 1rem;
+  }
+  
+  .allocation-bar {
+    flex-direction: column;
+    height: auto;
+    min-height: 320px;
+  }
+  
+  .allocation-segment {
+    min-height: 100px;
+    border-right: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 1rem;
+  }
+  
+  .allocation-segment:last-child {
+    border-bottom: none;
+  }
+  
+  .segment-handle {
+    display: none;
+  }
+  
+  .property-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .project-header {
+    padding: 1rem;
+  }
+  
+  .project-name {
+    font-size: 1.125rem;
+  }
+  
+  .project-quick-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  
+  .quick-stat-value {
+    font-size: 1rem;
+  }
+  
+  .project-body {
+    padding: 1rem;
+  }
+  
+  .trade-item {
+    padding: 0.875rem;
+    padding-left: 1rem;
+  }
+  
+  .trade-content {
+    flex-direction: column;
+    align-items: start;
+  }
+  
+  .trade-amount-section {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.75rem;
+  }
+  
+  .modal {
+    max-width: 100%;
+    margin: 0;
+    border-radius: 16px 16px 0 0;
+    max-height: 95vh;
+  }
+  
+  .modal-body {
+    max-height: calc(95vh - 180px);
+  }
+  
+  /* Charts responsive */
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chart-container {
+    height: 250px;
+  }
+  
+  .chart-container-wide {
+    height: 300px;
+  }
+  
+  .property-charts-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .property-chart-body {
+    grid-template-columns: 1fr;
+  }
+  
+  .property-chart-visual canvas {
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-value {
+    font-size: 1.25rem;
+  }
+  
+  .allocation-percentage {
+    font-size: 1.25rem;
+  }
+  
+  .allocation-amount {
+    font-size: 0.8125rem;
+  }
+  
+  .project-quick-stats {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  
+  .quick-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+  }
+  
+  .quick-stat-label {
+    text-align: left;
+  }
+  
+  .trade-name {
+    font-size: 0.8125rem;
+  }
+  
+  .trade-description {
+    font-size: 0.75rem;
+  }
+  
+  .trade-amount {
+    font-size: 1rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+  
+  body {
+    background: white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .app-header,
+  .header-actions,
+  .btn,
+  .btn-icon,
+  .btn-sm,
+  .btn-primary,
+  .btn-secondary,
+  .trade-actions,
+  .modal-overlay,
+  .modal,
+  .modal-backdrop,
+  .segment-handle,
+  .allocation-bar-wrapper .property-cards-grid,
+  .filter-section,
+  .filter-controls,
+  input[type="file"],
+  .skip-to-main,
+  #allocationPreview {
+    display: none !important;
+  }
+  
+  .app-container {
+    display: block;
+  }
+  
+  .main-content {
+    max-width: 100%;
+    padding: 0;
+  }
+  
+  .dashboard-grid {
+    page-break-inside: avoid;
+    margin-bottom: 1rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+  
+  .stat-card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    page-break-inside: avoid;
+  }
+  
+  .allocation-section {
+    page-break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+  
+  .allocation-bar {
+    height: 80px;
+    page-break-inside: avoid;
+  }
+  
+  .allocation-segment {
+    border-right: 2px solid rgba(255, 255, 255, 0.5) !important;
+    min-height: auto;
+  }
+  
+  .projects-section {
+    display: block;
+  }
+  
+  .project-card {
+    page-break-inside: avoid;
+    margin-bottom: 1rem;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  
+  .project-header {
+    background: #f3f4f6 !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .project-name,
+  .project-address,
+  .quick-stat-label,
+  .quick-stat-value {
+    color: #111827 !important;
+  }
+  
+  .trade-item {
+    box-shadow: none;
+    border: 1px solid #e5e7eb;
+    page-break-inside: avoid;
+    background: white !important;
+  }
+  
+  .trade-item::before {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .project-summary {
+    page-break-inside: avoid;
+  }
+  
+  .charts-dashboard {
+    page-break-before: always;
+  }
+  
+  .chart-card,
+  .chart-card-wide,
+  .property-chart-card {
+    page-break-inside: avoid;
+    margin-bottom: 1rem;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  
+  /* Print header */
+  .print-header {
+    display: block !important;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #111827;
+    padding-bottom: 0.75rem;
+  }
+  
+  .print-header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+  }
+  
+  .print-header p {
+    font-size: 0.875rem;
+    color: #6b7280;
+  }
+  
+  .print-date {
+    display: block !important;
+    text-align: right;
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-bottom: 1rem;
+  }
+  
+  /* Priority Analysis in print */
+  .priority-analysis-section {
+    page-break-before: always;
+  }
+  
+  .priority-analysis-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem !important;
+  }
+  
+  .analysis-card {
+    page-break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  
+  .bar-fill {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* Charts Dashboard */
+.charts-dashboard {
+  margin-top: 2rem;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-200);
+}
+
+.chart-card-wide {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-200);
+  margin-bottom: 2rem;
+}
+
+.chart-card-header {
+  margin-bottom: 1rem;
+}
+
+.chart-card-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 0.25rem;
+}
+
+.chart-card-header p {
+  font-size: 0.875rem;
+  color: var(--gray-500);
+}
+
+.chart-container {
+  position: relative;
+  min-height: 250px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-container-wide {
+  position: relative;
+  min-height: 300px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-legend {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.5rem;
+}
+
+.legend-item-chart {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--gray-50);
+  border-radius: 6px;
+  font-size: 0.8125rem;
+}
+
+.legend-color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-label-chart {
+  flex: 1;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.legend-value-chart {
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.chart-stats {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.chart-stat-item {
+  background: var(--gray-50);
+  padding: 0.75rem;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.chart-stat-label {
+  font-size: 0.75rem;
+  color: var(--gray-600);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.chart-stat-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--gray-900);
+}
+
+.scope-summary {
+  margin-top: 1.5rem;
+  background: var(--gray-50);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.scope-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.scope-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: white;
+  border-radius: 6px;
+  border-left: 4px solid var(--trade-color);
+}
+
+.scope-summary-info {
+  flex: 1;
+}
+
+.scope-summary-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 0.25rem;
+}
+
+.scope-summary-property {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+.scope-summary-amount {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--gray-900);
+}
+
+/* Property Charts Grid */
+.property-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.property-chart-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-200);
+}
+
+.property-chart-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--gray-100);
+}
+
+.property-color-indicator {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+.property-chart-title {
+  flex: 1;
+}
+
+.property-chart-title h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 0.25rem;
+}
+
+.property-chart-title p {
+  font-size: 0.8125rem;
+  color: var(--gray-500);
+}
+
+.property-chart-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.property-chart-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.property-chart-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.property-stat-row {
+  background: var(--gray-50);
+  padding: 0.75rem;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.property-stat-label {
+  font-size: 0.8125rem;
+  color: var(--gray-600);
+  font-weight: 600;
+}
+
+.property-stat-value {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--gray-900);
+}
+
+.property-stat-value.positive {
+  color: var(--success);
+}
+
+.property-stat-value.negative {
+  color: var(--danger);
+}
+
+.no-data-message {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--gray-400);
+  font-size: 0.875rem;
+}
+
+.no-data-message svg {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  opacity: 0.5;
+}
+</style>
+  
+  <!-- PDF Generation Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <!-- Skip to main content for accessibility -->
+  <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+<div class="app-container">
+  <!-- Header -->
+  <header class="app-header" role="banner">
+    <div class="header-content">
+      <div class="app-title">
+        <div class="app-icon" aria-hidden="true">BH</div>
+        <div>
+          <h1>BSWAN HOME Capital Planning</h1>
+          <p>Indiana Portfolio - Investment Proposal Manager</p>
+        </div>
+      </div>
+      
+      <nav class="header-actions" aria-label="Primary actions">
+        <button class="btn-icon" onclick="window.print()" title="Print Report" aria-label="Print report">
+          <span class="emoji-icon" aria-hidden="true">🖨️</span>
+        </button>
+        <button class="btn-icon" onclick="exportPDF()" title="Export as PDF" aria-label="Export to PDF">
+          <span class="emoji-icon" aria-hidden="true">📄</span>
+        </button>
+        <button class="btn-icon" onclick="document.getElementById('fileInput').click()" title="Load Data" aria-label="Load saved data">
+          <span class="emoji-icon" aria-hidden="true">📁</span>
+        </button>
+        <button class="btn-icon" onclick="resetToDefault()" title="Reset to Default Data" aria-label="Reset to default template">
+          <span class="emoji-icon" aria-hidden="true">🔄</span>
+        </button>
+        <button class="btn-primary" onclick="saveNow()" style="background: var(--success);" aria-label="Save data">
+          <span class="emoji-icon" aria-hidden="true">💾</span>
+          <span>Save Now</span>
+        </button>
+        <button class="btn-secondary" onclick="showHelp()" aria-label="Show help documentation">
+          <span class="emoji-icon" aria-hidden="true">❓</span>
+          <span>Help</span>
+        </button>
+      </nav>
+      <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="importData(event)" aria-label="File input for importing data">
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content" role="main">
+    <!-- Print-only header -->
+    <div class="print-header" style="display: none;">
+      <h1>BSWAN HOME Capital Planning</h1>
+      <p>Indiana Portfolio - Investment Proposal Manager</p>
+      <div class="print-date">
+        Report Generated: <span id="printDate"></span>
+      </div>
+      <div id="printFilters" class="print-filters" style="margin-top: 0.5rem; font-size: 0.75rem; color: #666;">
+        <!-- Filter status will be inserted here -->
+      </div>
+    </div>
+    
+    <!-- Dashboard Stats -->
+    <section class="dashboard-grid" aria-label="Budget overview statistics">
+      <div class="stat-card" onclick="editTotalBudget()" style="cursor: pointer; position: relative;" 
+           role="button" tabindex="0" aria-label="Total budget: Click to edit"
+           onkeypress="if(event.key==='Enter' || event.key===' '){event.preventDefault();editTotalBudget();}">
+        <div class="stat-header">
+          <div>
+            <div class="stat-label">Total Budget</div>
+          </div>
+          <div class="stat-icon" style="background: #dbeafe; color: #1e40af;" aria-hidden="true">💰</div>
+        </div>
+        <div class="stat-value" id="statTotalBudget">$1,247,000.80</div>
+        <div class="stat-detail">Portfolio capital allocation</div>
+        <div style="position: absolute; top: 1rem; right: 1rem; background: rgba(37, 99, 235, 0.1); color: var(--primary); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;" aria-hidden="true">
+          ✏️ Click to edit
+        </div>
+      </div>
+
+      <div class="stat-card" role="article" aria-labelledby="committed-label">
+        <div class="stat-header">
+          <div>
+            <div class="stat-label" id="committed-label">Committed Scopes</div>
+          </div>
+          <div class="stat-icon" style="background: #ddd6fe; color: #5b21b6;" aria-hidden="true">📋</div>
+        </div>
+        <div class="stat-value" id="statCommitted">$0.00</div>
+        <div class="stat-detail"><span id="statCommitPct">0.0%</span> of budget • <span id="statScopeCount">0</span> items</div>
+      </div>
+
+      <div class="stat-card" role="article" aria-labelledby="available-label">
+        <div class="stat-header">
+          <div>
+            <div class="stat-label" id="available-label">Available Funds</div>
+          </div>
+          <div class="stat-icon" style="background: #d1fae5; color: #065f46;" aria-hidden="true">✓</div>
+        </div>
+        <div class="stat-value" id="statAvailable">$1,247,000.80</div>
+        <div class="stat-detail"><span id="statAvailPct">100.0%</span> unallocated</div>
+        <div class="stat-badge badge-success" id="statBadge">Fully Available</div>
+      </div>
+
+      <div class="stat-card" role="article" aria-labelledby="priority-label">
+        <div class="stat-header">
+          <div>
+            <div class="stat-label" id="priority-label">Priority Overview</div>
+          </div>
+          <div class="stat-icon" style="background: #fef3c7; color: #92400e;" aria-hidden="true">⚠️</div>
+        </div>
+        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap;" id="priorityBreakdown" role="list" aria-label="Priority item counts">
+          <div class="priority-mini-badge urgent" role="listitem"><span aria-hidden="true">🔴</span> <span id="urgentCount" aria-label="urgent items">0</span></div>
+          <div class="priority-mini-badge high" role="listitem"><span aria-hidden="true">🟠</span> <span id="highCount" aria-label="high priority items">0</span></div>
+          <div class="priority-mini-badge medium" role="listitem"><span aria-hidden="true">🟡</span> <span id="mediumCount" aria-label="medium priority items">0</span></div>
+          <div class="priority-mini-badge low" role="listitem"><span aria-hidden="true">🟢</span> <span id="lowCount" aria-label="low priority items">0</span></div>
+        </div>
+        <div class="stat-detail" id="criticalItemsText" style="margin-top: 0.5rem;">No critical items</div>
+      </div>
+    </section>
+
+    <!-- Allocation Bar -->
+    <div class="allocation-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Budget Allocation by Property</h2>
+          <p class="section-description">Drag dividers to adjust allocation or click ✏️ to edit manually • Total always equals 100%</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="undoAllocation()" id="undoBtn" disabled style="opacity: 0.5;" aria-label="Undo allocation changes">
+          <span>↶</span> Undo
+        </button>
+      </div>
+
+      <div class="allocation-bar-wrapper">
+        <div class="allocation-bar" id="allocationBar">
+          <div class="allocation-segment" id="segment1" style="flex: 0 0 37.2%; background: linear-gradient(135deg, #8b5cf6, #a78bfa);">
+            <div class="segment-name">80th Place</div>
+            <div class="segment-percentage" id="segPct1">37.2%</div>
+            <div class="segment-amount" id="segAmt1">$464,435.80</div>
+            <div class="segment-handle" data-handle="1">
+              <div class="handle-grip"></div>
+            </div>
+          </div>
+          
+          <div class="allocation-segment" id="segment2" style="flex: 0 0 26.0%; background: linear-gradient(135deg, #ef4444, #f87171);">
+            <div class="segment-name">Park 84</div>
+            <div class="segment-percentage" id="segPct2">26.0%</div>
+            <div class="segment-amount" id="segAmt2">$324,685.00</div>
+            <div class="segment-handle" data-handle="2">
+              <div class="handle-grip"></div>
+            </div>
+          </div>
+          
+          <div class="allocation-segment" id="segment3" style="flex: 0 0 36.7%; background: linear-gradient(135deg, #0ea5e9, #38bdf8);">
+            <div class="segment-name">Broadfield Square</div>
+            <div class="segment-percentage" id="segPct3">36.7%</div>
+            <div class="segment-amount" id="segAmt3">$457,880.00</div>
+          </div>
+        </div>
+
+        <!-- Hover Preview Tooltip -->
+        <div id="allocationPreview" style="display: none; position: absolute; background: white; border: 2px solid var(--primary); border-radius: 8px; padding: 1rem; box-shadow: var(--shadow-lg); z-index: 1000; pointer-events: none;">
+          <div style="font-size: 0.75rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 0.5rem;">Preview Changes</div>
+          <div id="previewContent"></div>
+        </div>
+
+        <div class="property-cards-grid" id="propertyMiniCards"></div>
+      </div>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="filter-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Property Scope Details</h2>
+          <p class="section-description">Filter and manage scope items across all properties</p>
+        </div>
+      </div>
+      
+      <div class="filter-controls">
+        <div class="filter-row">
+          <div class="filter-group">
+            <label class="filter-label">🔍 Search</label>
+            <input type="text" class="filter-input" id="filterSearch" placeholder="Search scope items..." oninput="applyFilters()">
+          </div>
+          
+          <div class="filter-group">
+            <label class="filter-label">🏢 Property</label>
+            <select class="filter-select" id="filterProperty" onchange="applyFilters()">
+              <option value="">All Properties</option>
+              <option value="1">80th Place</option>
+              <option value="2">Park 84</option>
+              <option value="3">Broadfield Square</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label class="filter-label">⚠️ Priority</label>
+            <select class="filter-select" id="filterPriority" onchange="applyFilters()">
+              <option value="">All Priorities</option>
+              <option value="urgent">🔴 Urgent</option>
+              <option value="high">🟠 High</option>
+              <option value="medium">🟡 Medium</option>
+              <option value="low">🟢 Low</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label class="filter-label">🕐 Condition</label>
+            <select class="filter-select" id="filterAge" onchange="applyFilters()">
+              <option value="">All Conditions</option>
+              <option value="critical">Critical</option>
+              <option value="at-beyond">At/Beyond Life</option>
+              <option value="mixed-beyond">Mixed (Beyond)</option>
+              <option value="aged">Original/Aged</option>
+              <option value="mixed-aging">Mixed (Aging)</option>
+              <option value="fair">Fair</option>
+              <option value="good">Good</option>
+              <option value="new">New</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="filter-row">
+          <div class="filter-group">
+            <label class="filter-label">🏗️ System Type</label>
+            <select class="filter-select" id="filterSystem" onchange="applyFilters()">
+              <option value="">All Systems</option>
+              <option value="roof">Roofing</option>
+              <option value="mechanical">Mechanical/HVAC</option>
+              <option value="electrical">Electrical</option>
+              <option value="exterior">Exterior/Envelope</option>
+              <option value="asphalt">Asphalt/Paving</option>
+              <option value="concrete">Concrete</option>
+              <option value="safety">Safety/ADA</option>
+              <option value="door">Doors/Hardware</option>
+              <option value="interior">Interior/TI</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label class="filter-label">💰 Budget Status</label>
+            <select class="filter-select" id="filterBudget" onchange="applyFilters()">
+              <option value="">All Items</option>
+              <option value="budgeted">Budgeted (> $0)</option>
+              <option value="unbudgeted">Unbudgeted ($0)</option>
+              <option value="high-cost">High Cost (> $50k)</option>
+              <option value="medium-cost">Medium ($10k-$50k)</option>
+              <option value="low-cost">Low Cost (< $10k)</option>
+            </select>
+          </div>
+          
+          <div class="filter-actions">
+            <button class="btn btn-sm btn-secondary" onclick="clearFilters()">
+              <span>✕</span> Clear Filters
+            </button>
+            <div class="filter-count" id="filterCount">Showing <span id="filteredCount">0</span> of <span id="totalCount">0</span> items</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="projects-section" id="projectsContainer"></div>
+    
+    <!-- Charts Dashboard -->
+    <div class="charts-dashboard" id="chartsDashboard">
+      <div class="section-header" style="margin-bottom: 1.5rem;">
+        <div>
+          <h2 class="section-title">Visual Analytics</h2>
+          <p class="section-description">Interactive charts and scope breakdowns for comprehensive budget analysis</p>
+        </div>
+      </div>
+      
+      <!-- Portfolio Overview Charts -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Portfolio Budget Allocation</h3>
+            <p>Distribution across properties</p>
+          </div>
+          <div class="chart-container">
+            <canvas id="portfolioAllocationChart"></canvas>
+          </div>
+          <div class="chart-legend" id="portfolioLegend"></div>
+        </div>
+        
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Budget Utilization Overview</h3>
+            <p>Committed vs. Available funds</p>
+          </div>
+          <div class="chart-container">
+            <canvas id="utilizationChart"></canvas>
+          </div>
+          <div class="chart-stats" id="utilizationStats"></div>
+        </div>
+      </div>
+      
+      <!-- All Scopes Chart -->
+      <div class="chart-card-wide">
+        <div class="chart-card-header">
+          <h3>All Scope Items Across Portfolio</h3>
+          <p>Complete breakdown of committed costs by trade</p>
+        </div>
+        <div class="chart-container-wide">
+          <canvas id="allScopesChart"></canvas>
+        </div>
+        <div class="scope-summary" id="scopeSummary"></div>
+      </div>
+      
+      <!-- Per-Property Charts -->
+      <div class="property-charts-grid" id="propertyChartsGrid"></div>
+    </div>
+    
+    <!-- Priority & Condition Analysis - At Bottom -->
+    <!-- Priority & Condition Analysis - Hidden until budgets are added -->
+    <div class="priority-analysis-section" id="priorityAnalysisSection" style="margin-top: 3rem; margin-bottom: 3rem; display: none;">
+      <div class="section-header" style="margin-bottom: 1.5rem;">
+        <div>
+          <h2 class="section-title">Priority & Condition Analysis</h2>
+          <p class="section-description">Detailed breakdown by urgency and system condition</p>
+        </div>
+      </div>
+      
+      <div class="priority-analysis-grid">
+        <div class="analysis-card">
+          <h3 class="analysis-title">Budget by Priority</h3>
+          <div class="priority-bars" id="priorityBudgetBars"></div>
+        </div>
+        
+        <div class="analysis-card">
+          <h3 class="analysis-title">Condition Status</h3>
+          <div class="condition-bars" id="conditionBars"></div>
+        </div>
+        
+        <div class="analysis-card">
+          <h3 class="analysis-title">Budget by System Type</h3>
+          <div class="system-bars" id="systemTypeBars"></div>
+        </div>
+        
+        <div class="analysis-card">
+          <h3 class="analysis-title">Recommended Timeline</h3>
+          <div class="timeline-plan" id="timelinePlan"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Edit Trade Modal -->
+<div class="modal-overlay" id="editTradeModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modalTitle">Edit Scope Item</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="tradeForm">
+        <div class="form-group">
+          <label class="form-label">Scope Name *</label>
+          <input type="text" class="form-input" id="tradeName" placeholder="e.g., Roof system improvements" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Budget Amount *</label>
+          <input type="number" class="form-input" id="tradeBudget" placeholder="0.00" step="0.01" min="0" required>
+          <p class="form-hint">Enter amount in dollars</p>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Age / Condition Status *</label>
+          <div style="display: flex; gap: 0.5rem;">
+            <select class="form-input" id="tradeAge" required style="flex: 1;">
+              <option value="">Select condition...</option>
+              <option value="new">New or Like New</option>
+              <option value="good">Good Condition (< 25% of lifespan)</option>
+              <option value="fair">Fair Condition (25-50% of lifespan)</option>
+              <option value="aged">Original / Aged (50-75% of lifespan)</option>
+              <option value="mixed-aging">Mixed Age; Some Units Aging</option>
+              <option value="mixed-beyond">Mixed Age; Several Units Beyond Lifespan</option>
+              <option value="at-beyond">At or Beyond Expected Service Life</option>
+              <option value="critical">Critical / Immediate Replacement Needed</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="autoPopulateCondition()" title="Auto-detect from description" style="white-space: nowrap;">
+              🔄 Auto
+            </button>
+          </div>
+          <p class="form-hint">Indicates the current age and condition of the existing system</p>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Priority Level</label>
+          <select class="form-input" id="tradePriority">
+            <option value="low">Low - Routine Maintenance</option>
+            <option value="medium">Medium - Plan Within 2-3 Years</option>
+            <option value="high">High - Plan Within 1 Year</option>
+            <option value="urgent">Urgent - Immediate Attention</option>
+          </select>
+          <p class="form-hint">Helps prioritize capital planning and scheduling</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" id="tradeDescription" rows="3" placeholder="Detailed description of the scope work..." oninput="autoPopulateCondition()"></textarea>
+          <p class="form-hint">Auto-fills age/priority based on keywords</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Basis from PCR</label>
+          <textarea class="form-textarea" id="tradeBasis" rows="3" placeholder="Justification from property condition report..." oninput="autoPopulateCondition()"></textarea>
+          <p class="form-hint">Auto-analyzes condition indicators</p>
+        </div>
+        
+        <div style="background: var(--gray-100); border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+          <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--primary); font-size: 0.875rem; font-weight: 600;">
+            <span>💡</span>
+            <span>Auto-Detection Active</span>
+          </div>
+          <p style="font-size: 0.75rem; color: var(--gray-600); margin-top: 0.5rem;">
+            Age and priority are automatically suggested based on your description and PCR basis. Keywords like "beyond service life," "urgent," "aging," "new," etc. are analyzed.
+          </p>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-danger" id="deleteBtn" onclick="deleteCurrentTrade()" style="margin-right: auto; display: none;">Delete</button>
+      <button class="btn btn-primary" onclick="saveTrade()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Total Budget Modal -->
+<div class="modal-overlay" id="editBudgetModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Edit Total Portfolio Budget</h3>
+      <button class="modal-close" onclick="closeBudgetModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="budgetForm" onsubmit="saveTotalBudget(event)">
+        <div class="form-group">
+          <label class="form-label">Total Portfolio Budget *</label>
+          <input type="number" class="form-input" id="totalBudgetInput" placeholder="1247000.80" step="0.01" min="0" required style="font-size: 1.25rem; font-weight: 600;">
+          <p class="form-hint">This amount will be distributed across all properties based on allocation percentages</p>
+        </div>
+
+        <div style="background: var(--gray-100); border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+          <div style="font-size: 0.875rem; font-weight: 600; color: var(--gray-700); margin-bottom: 0.75rem;">Current Allocation Preview:</div>
+          <div id="budgetPreview" style="font-size: 0.8125rem; color: var(--gray-600);"></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeBudgetModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTotalBudget(event)">Update Budget</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// ============================================================================
+// VALIDATION SYSTEM - Prevent NaN, invalid data, and errors
+// ============================================================================
+const Validator = {
+  isValidNumber(value) {
+    const num = typeof value === 'string' ? parseFloat(value) : value;
+    return typeof num === 'number' && !isNaN(num) && isFinite(num);
+  },
+  
+  isPositiveNumber(value) {
+    return this.isValidNumber(value) && value >= 0;
+  },
+  
+  isValidPercentage(value) {
+    return this.isValidNumber(value) && value >= 0 && value <= 100;
+  },
+  
+  isNonEmptyString(value) {
+    return typeof value === 'string' && value.trim().length > 0;
+  },
+  
+  sanitizeNumber(value, defaultValue = 0) {
+    const num = typeof value === 'string' ? parseFloat(value.replace(/[^0-9.-]/g, '')) : value;
+    return this.isValidNumber(num) ? Math.max(0, num) : defaultValue;
+  },
+  
+  sanitizePercentage(value, defaultValue = 0) {
+    const num = this.sanitizeNumber(value, defaultValue);
+    return Math.min(100, Math.max(0, num));
+  },
+  
+  validateBudget(budget) {
+    const errors = [];
+    
+    if (!this.isPositiveNumber(budget)) {
+      errors.push('Budget must be a positive number');
+    }
+    
+    if (budget > 1000000000) {
+      errors.push('Budget exceeds maximum allowed value ($1B)');
+    }
+    
+    if (budget < 0) {
+      errors.push('Budget cannot be negative');
+    }
+    
+    return {
+      valid: errors.length === 0,
+      errors,
+      sanitized: this.sanitizeNumber(budget, 0)
+    };
+  },
+  
+  validateAllocation(allocations) {
+    const total = allocations.reduce((sum, val) => sum + val, 0);
+    const tolerance = 0.01; // Allow 0.01% tolerance for floating point
+    
+    if (Math.abs(total - 100) > tolerance) {
+      return {
+        valid: false,
+        error: `Allocations must total 100% (currently ${total.toFixed(2)}%)`,
+        total
+      };
+    }
+    
+    return { valid: true, total };
+  },
+  
+  validateScopeItem(scope) {
+    const errors = [];
+    
+    if (!this.isNonEmptyString(scope.name)) {
+      errors.push('Scope name is required');
+    }
+    
+    if (!this.isPositiveNumber(scope.budget)) {
+      errors.push('Budget must be a positive number');
+    }
+    
+    if (!scope.age) {
+      errors.push('Age/Condition status is required');
+    }
+    
+    return {
+      valid: errors.length === 0,
+      errors
+    };
+  }
+};
+
+// ============================================================================
+// KEYBOARD NAVIGATION & SHORTCUTS
+// ============================================================================
+const KeyboardNav = {
+  init() {
+    document.addEventListener('keydown', this.handleKeyPress.bind(this));
+    this.setupFocusTrap();
+  },
+  
+  handleKeyPress(e) {
+    // Global shortcuts
+    if ((e.ctrlKey || e.metaKey)) {
+      switch(e.key.toLowerCase()) {
+        case 's':
+          e.preventDefault();
+          saveNow();
+          break;
+        case 'p':
+          e.preventDefault();
+          window.print();
+          break;
+        case 'f':
+          e.preventDefault();
+          document.getElementById('filterSearch')?.focus();
+          break;
+        case 'h':
+          e.preventDefault();
+          showHelp();
+          break;
+      }
+    }
+    
+    // ESC to close modals
+    if (e.key === 'Escape') {
+      this.closeTopModal();
+    }
+    
+    // Arrow keys for allocation bar (when focused)
+    if (document.activeElement?.classList.contains('allocation-segment')) {
+      this.handleAllocationKeys(e);
+    }
+  },
+  
+  closeTopModal() {
+    // Close budget modal
+    const budgetModal = document.getElementById('editBudgetModal');
+    if (budgetModal?.classList.contains('active')) {
+      closeBudgetModal();
+      return;
+    }
+    
+    // Close trade modal
+    const tradeModal = document.getElementById('editTradeModal');
+    if (tradeModal?.classList.contains('active')) {
+      closeModal();
+      return;
+    }
+    
+    // Close export options
+    const exportModal = document.getElementById('exportOptionsModal');
+    if (exportModal) {
+      closeExportOptions();
+      return;
+    }
+  },
+  
+  handleAllocationKeys(e) {
+    const segment = document.activeElement;
+    const projectId = parseInt(segment.dataset.projectId);
+    
+    if (!projectId) return;
+    
+    const project = state.projects.find(p => p.id === projectId);
+    if (!project) return;
+    
+    let change = 0;
+    
+    switch(e.key) {
+      case 'ArrowUp':
+      case 'ArrowRight':
+        change = e.shiftKey ? 5 : 1; // Shift for larger increments
+        e.preventDefault();
+        break;
+      case 'ArrowDown':
+      case 'ArrowLeft':
+        change = e.shiftKey ? -5 : -1;
+        e.preventDefault();
+        break;
+      default:
+        return;
+    }
+    
+    // Save current state for undo
+    saveAllocationState();
+    
+    // Find adjacent project to adjust
+    const currentIndex = state.projects.findIndex(p => p.id === projectId);
+    const nextIndex = change > 0 ? (currentIndex + 1) % state.projects.length : 
+                                    (currentIndex - 1 + state.projects.length) % state.projects.length;
+    
+    // Adjust allocations
+    project.allocation = Math.max(1, Math.min(98, project.allocation + change));
+    state.projects[nextIndex].allocation = Math.max(1, Math.min(98, state.projects[nextIndex].allocation - change));
+    
+    // Normalize to 100%
+    const total = state.projects.reduce((sum, p) => sum + p.allocation, 0);
+    state.projects.forEach(p => p.allocation = (p.allocation / total) * 100);
+    
+    renderAll();
+    
+    // Announce change to screen readers
+    this.announceChange(`${project.name} allocation changed to ${project.allocation.toFixed(1)}%`);
+  },
+  
+  setupFocusTrap() {
+    // Trap focus within modals
+    document.addEventListener('focusin', (e) => {
+      const activeModal = document.querySelector('.modal.active');
+      if (activeModal && !activeModal.contains(e.target)) {
+        const firstFocusable = activeModal.querySelector('button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        firstFocusable?.focus();
+      }
+    });
+  },
+  
+  announceChange(message) {
+    const announcer = document.getElementById('ariaAnnouncer') || this.createAnnouncer();
+    announcer.textContent = message;
+  },
+  
+  createAnnouncer() {
+    const announcer = document.createElement('div');
+    announcer.id = 'ariaAnnouncer';
+    announcer.setAttribute('role', 'status');
+    announcer.setAttribute('aria-live', 'polite');
+    announcer.setAttribute('aria-atomic', 'true');
+    announcer.style.cssText = 'position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;';
+    document.body.appendChild(announcer);
+    return announcer;
+  }
+};
+
+// ============================================================================
+// APPLICATION STATE
+// ============================================================================
+// ============================================================================
+// DEFAULT DATA - This is the base template when app loads fresh
+// Users can load their own data via Import, and reset back to this
+// ============================================================================
+const DEFAULT_DATA = {
+  totalBudget: 1247000.80,
+  projects: [
+    {
+      id: 1,
+      name: '80th Place',
+      address: '7970 Broadway, Merrillville, IN',
+      allocation: 37.2,
+      color: '#8b5cf6',
+      trades: [
+        { id: '1-1', name: 'Roof System', budget: 0, description: 'Capital roof improvements with planning for full system replacement, including membrane, flashings, terminations, and deck repairs where required.', basis: 'Active leak history and aging components noted in PCR. Older system near or beyond typical service life.', color: '#1e40af', age: 'at-beyond', priority: 'high' },
+        { id: '1-2', name: 'Mechanical Systems (RTUs)', budget: 0, description: 'Mechanical system upgrades including replacement planning for end-of-life units, plus controls, rigging, and reconnect work.', basis: 'Increasing failure risk and aging equipment noted. Older rooftop units past mid-life.', color: '#ea580c', age: 'at-beyond', priority: 'high' },
+        { id: '1-3', name: 'Electrical (MEP / Life Safety Support)', budget: 0, description: 'Electrical disconnect/reconnect for mechanical upgrades, controls integration, and limited safety-related corrections.', basis: 'Generally serviceable; upgrades tied to mechanical and safety work. Mixed age.', color: '#eab308', age: 'mixed-aging', priority: 'medium' },
+        { id: '1-4', name: 'Exterior Envelope (CMU / Masonry / Sealants)', budget: 0, description: 'CMU and brick repairs, control joint renewal, and sealant replacement to limit moisture intrusion.', basis: 'Sealant aging and localized masonry deterioration observed. Original/aged condition.', color: '#7c3aed', age: 'aged', priority: 'medium' },
+        { id: '1-5', name: 'Asphalt / Parking Lot', budget: 0, description: 'Full-depth asphalt repairs where base failure is present, surface restoration, and restriping.', basis: 'Cracking and surface distress with potential base failure. Original/aged pavement.', color: '#475569', age: 'aged', priority: 'medium' },
+        { id: '1-6', name: 'Concrete / Sidewalks', budget: 0, description: 'Sidewalk and curb repairs to address safety and liability concerns.', basis: 'Trip hazards and localized deterioration noted. Original condition.', color: '#6b7280', age: 'aged', priority: 'medium' },
+        { id: '1-7', name: 'Life Safety / ADA', budget: 0, description: 'ADA-compliant parking signage and striping with minor compliance corrections.', basis: 'Parking signage and striping deficiencies observed.', color: '#059669', age: 'fair', priority: 'medium' },
+        { id: '1-8', name: 'Exit Doors (Panic / Push-Bar Hardware)', budget: 0, description: 'Replace rear exit doors and hardware with push-bar (panic) exit devices for all units except one; final count to be field verified.', basis: 'Newly identified life-safety deficiency. Existing doors and hardware need upgrade.', color: '#0d9488', age: 'aged', priority: 'urgent' },
+        { id: '1-9', name: 'Interior – Office Insulation', budget: 0, description: 'Add or upgrade insulation in office areas to improve comfort and energy performance.', basis: 'Insulation deficiencies identified.', color: '#22d3ee', age: 'fair', priority: 'low' },
+        { id: '1-10', name: 'Interior – Selective Tenant Improvements', budget: 0, description: 'Selective patch and paint, ceiling tile replacement, minor lighting and electrical fixes; not a full tenant build-out.', basis: 'General cosmetic wear; inspection readiness items.', color: '#0891b2', age: 'fair', priority: 'low' }
+      ]
+    },
+    {
+      id: 2,
+      name: 'Park 84',
+      address: '375 West 84th Drive, Merrillville, IN',
+      allocation: 26.0,
+      color: '#ef4444',
+      trades: [
+        { id: '2-1', name: 'Roof System (EPDM)', budget: 0, description: 'Roof system work sized for replacement-level exposure, including flashings, terminations, and concealed condition corrections.', basis: 'Identified in PCR as a primary near-term concern. Aging EPDM roof near end of service life.', color: '#2563eb', age: 'at-beyond', priority: 'urgent' },
+        { id: '2-2', name: 'Mechanical Systems (RTUs)', budget: 0, description: 'Mechanical upgrades including replacement planning for failing units and associated controls.', basis: 'Increasing maintenance frequency and limited remaining life. Older rooftop units.', color: '#ea580c', age: 'at-beyond', priority: 'high' },
+        { id: '2-3', name: 'Electrical (Support)', budget: 0, description: 'Electrical support for mechanical upgrades and limited safety-related corrections.', basis: 'Generally serviceable; work tied to MEP scope. Mixed age.', color: '#eab308', age: 'mixed-aging', priority: 'medium' },
+        { id: '2-4', name: 'Asphalt / Parking Lot', budget: 0, description: 'Asphalt overlay, crack sealing, and full-depth repairs where failures extend below surface, with restriping.', basis: 'Large paved areas with surface deterioration. Original/aged condition.', color: '#475569', age: 'aged', priority: 'medium' },
+        { id: '2-5', name: 'Concrete / Sidewalks', budget: 0, description: 'Concrete repairs at sidewalks and entrances to mitigate safety concerns.', basis: 'Trip hazards and entrance deterioration noted. Original condition.', color: '#6b7280', age: 'aged', priority: 'medium' },
+        { id: '2-6', name: 'Exterior Envelope (Brick / CMU / Sealants)', budget: 0, description: 'Masonry repairs and sealant/control joint renewal.', basis: 'General façade wear and sealant aging. Original/aged condition.', color: '#7c3aed', age: 'aged', priority: 'medium' },
+        { id: '2-7', name: 'Life Safety / ADA', budget: 0, description: 'Parking signage and striping corrections to support accessibility.', basis: 'Minor compliance items anticipated.', color: '#059669', age: 'fair', priority: 'low' },
+        { id: '2-8', name: 'Interior – Selective Tenant Improvements', budget: 0, description: 'Selective patch/paint, ceiling tile replacement, and minor lighting/electrical fixes; no full TI.', basis: 'Limited interior wear; inspection readiness items only.', color: '#0891b2', age: 'fair', priority: 'low' }
+      ]
+    },
+    {
+      id: 3,
+      name: 'Broadfield Square',
+      address: '123 Broadfield Drive, Merrillville, IN',
+      allocation: 36.7,
+      color: '#0ea5e9',
+      trades: [
+        { id: '3-1', name: 'Roof System', budget: 0, description: 'Roof replacement-level scope including membrane, flashings, and structural deck repairs as needed.', basis: 'Roof system approaching end of life per PCR. Aging roof membrane.', color: '#1e40af', age: 'at-beyond', priority: 'urgent' },
+        { id: '3-2', name: 'Mechanical Systems (HVAC)', budget: 0, description: 'HVAC replacement planning for aging units with control upgrades and efficiency improvements.', basis: 'Equipment past mid-life with increasing maintenance needs. Older units.', color: '#ea580c', age: 'at-beyond', priority: 'high' },
+        { id: '3-3', name: 'Electrical Systems', budget: 0, description: 'Electrical upgrades to support mechanical work and address code compliance issues.', basis: 'Aging electrical systems with safety concerns. Mixed age equipment.', color: '#eab308', age: 'mixed-aging', priority: 'high' },
+        { id: '3-4', name: 'Parking Lot / Asphalt', budget: 0, description: 'Major asphalt rehabilitation including milling, overlay, and full-depth repairs with new striping.', basis: 'Extensive cracking and deterioration noted. Original pavement.', color: '#475569', age: 'aged', priority: 'medium' },
+        { id: '3-5', name: 'Concrete Repairs', budget: 0, description: 'Sidewalk, curb, and entrance concrete repairs to eliminate trip hazards.', basis: 'Safety concerns from settled and cracked concrete. Original condition.', color: '#6b7280', age: 'aged', priority: 'medium' },
+        { id: '3-6', name: 'Building Envelope', budget: 0, description: 'Exterior wall repairs including masonry repointing and comprehensive sealant renewal.', basis: 'Water infiltration concerns and aging sealants. Original construction.', color: '#7c3aed', age: 'aged', priority: 'medium' },
+        { id: '3-7', name: 'Life Safety Systems', budget: 0, description: 'Fire alarm upgrades and ADA accessibility improvements including signage and parking.', basis: 'Code compliance updates needed. Outdated systems.', color: '#059669', age: 'fair', priority: 'medium' },
+        { id: '3-8', name: 'Interior Improvements', budget: 0, description: 'Common area updates including lighting, paint, flooring, and ceiling tile replacement.', basis: 'General wear and tenant appeal considerations.', color: '#0891b2', age: 'fair', priority: 'low' }
+      ]
+    }
+  ],
+  allocationHistory: []
+};
+
+// ============================================================================
+// WORKING STATE - This gets modified as user works
+// ============================================================================
+const state = JSON.parse(JSON.stringify(DEFAULT_DATA)); // Deep copy of default data
+state.currentEditTrade = null;
+state.currentEditProject = null;
+state.maxHistorySize = 10;
+
+// ============================================================================const tradeColors = ['#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#06b6d4', '#6366f1', '#a855f7', '#ef4444', '#f97316', '#eab308', '#84cc16', '#22c55e', '#14b8a6'];
+let colorIndex = 0;
+
+// Consistent trade type colors - same trade gets same color across all properties
+const tradeTypeColors = {
+  // Roofing systems - Blue shades
+  'roof': '#1e40af',
+  'roof system': '#1e40af',
+  'epdm': '#2563eb',
+  'shingle': '#3b82f6',
+  
+  // Mechanical - Orange/Red shades
+  'mechanical': '#ea580c',
+  'hvac': '#f97316',
+  'rtu': '#fb923c',
+  
+  // Electrical - Yellow shades
+  'electrical': '#eab308',
+  'electric': '#f59e0b',
+  
+  // Exterior/Masonry - Purple shades
+  'exterior': '#7c3aed',
+  'masonry': '#8b5cf6',
+  'envelope': '#9333ea',
+  'sealant': '#a855f7',
+  'brick': '#c084fc',
+  'cmu': '#d8b4fe',
+  
+  // Paving/Asphalt - Gray/Slate shades
+  'asphalt': '#475569',
+  'pavement': '#64748b',
+  'parking': '#64748b',
+  
+  // Concrete - Cool gray
+  'concrete': '#6b7280',
+  'sidewalk': '#9ca3af',
+  
+  // Safety/ADA - Green shades
+  'life safety': '#059669',
+  'ada': '#10b981',
+  'safety': '#34d399',
+  
+  // Doors/Hardware - Teal shades
+  'door': '#0d9488',
+  'exit': '#14b8a6',
+  'panic': '#2dd4bf',
+  'hardware': '#5eead4',
+  
+  // Interior/TI - Cyan shades
+  'interior': '#0891b2',
+  'tenant': '#06b6d4',
+  'insulation': '#22d3ee',
+  'ti': '#67e8f9',
+  'improvement': '#a5f3fc'
+};
+
+function getTradeColor(tradeName) {
+  const name = tradeName.toLowerCase();
+  
+  // Check for specific matches
+  for (const [key, color] of Object.entries(tradeTypeColors)) {
+    if (name.includes(key)) {
+      return color;
+    }
+  }
+  
+  // Fallback to index-based color
+  const color = tradeColors[colorIndex % tradeColors.length];
+  colorIndex++;
+  return color;
+}
+
+// Utility Functions
+function formatCurrency(num) {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(num);
+}
+
+function getAgeLabel(ageCode) {
+  const labels = {
+    'new': 'New or Like New',
+    'good': 'Good Condition',
+    'fair': 'Fair Condition',
+    'aged': 'Original / Aged',
+    'mixed-aging': 'Mixed Age; Some Aging',
+    'mixed-beyond': 'Mixed Age; Several Beyond Lifespan',
+    'at-beyond': 'At or Beyond Service Life',
+    'critical': 'Critical / Immediate'
+  };
+  return labels[ageCode] || 'Not Specified';
+}
+
+function getAgeBadgeColor(ageCode) {
+  const colors = {
+    'new': '#10b981',
+    'good': '#22c55e',
+    'fair': '#84cc16',
+    'aged': '#f59e0b',
+    'mixed-aging': '#f97316',
+    'mixed-beyond': '#ef4444',
+    'at-beyond': '#dc2626',
+    'critical': '#991b1b'
+  };
+  return colors[ageCode] || '#6b7280';
+}
+
+function getPriorityLabel(priorityCode) {
+  const labels = {
+    'low': 'Low Priority',
+    'medium': 'Medium Priority',
+    'high': 'High Priority',
+    'urgent': 'Urgent'
+  };
+  return labels[priorityCode] || 'Not Specified';
+}
+
+function getPriorityColor(priorityCode) {
+  const colors = {
+    'low': '#6b7280',
+    'medium': '#3b82f6',
+    'high': '#f59e0b',
+    'urgent': '#ef4444'
+  };
+  return colors[priorityCode] || '#6b7280';
+}
+
+// Auto-populate age and priority based on text analysis
+function autoPopulateCondition() {
+  const description = (document.getElementById('tradeDescription').value || '').toLowerCase();
+  const basis = (document.getElementById('tradeBasis').value || '').toLowerCase();
+  const name = (document.getElementById('tradeName').value || '').toLowerCase();
+  const combinedText = `${name} ${description} ${basis}`;
+  
+  if (!combinedText.trim()) {
+    return; // Nothing to analyze
+  }
+  
+  // Age/Condition Detection
+  let suggestedAge = '';
+  let suggestedPriority = 'medium';
+  
+  // Critical/Urgent conditions
+  if (combinedText.match(/critical|immediate|emergency|failure|failed|safety.*deficiency|life.?safety/i)) {
+    suggestedAge = 'critical';
+    suggestedPriority = 'urgent';
+  }
+  // At or beyond service life
+  else if (combinedText.match(/beyond.*service.*life|end.*of.*life|end.?of.?life|replacement.*level|past.*lifespan|exceeded.*life|near.*end/i)) {
+    suggestedAge = 'at-beyond';
+    suggestedPriority = 'urgent';
+  }
+  // Mixed age - several beyond
+  else if (combinedText.match(/several.*beyond|multiple.*beyond|mixed.*beyond/i)) {
+    suggestedAge = 'mixed-beyond';
+    suggestedPriority = 'high';
+  }
+  // Mixed age - some aging
+  else if (combinedText.match(/mixed.*age|some.*aging|varying.*age|partially.*aged/i)) {
+    suggestedAge = 'mixed-aging';
+    suggestedPriority = 'medium';
+  }
+  // Original/Aged
+  else if (combinedText.match(/original.*aged|aged|aging|older|deteriorat|wear|distress/i)) {
+    suggestedAge = 'aged';
+    suggestedPriority = 'medium';
+  }
+  // Fair condition
+  else if (combinedText.match(/fair|serviceable|functional|adequate|moderate|generally.*serviceable/i)) {
+    suggestedAge = 'fair';
+    suggestedPriority = 'medium';
+  }
+  // Good condition
+  else if (combinedText.match(/good|recent|newer|well.?maintained/i)) {
+    suggestedAge = 'good';
+    suggestedPriority = 'low';
+  }
+  // New
+  else if (combinedText.match(/new|like.?new|recently.*installed|just.*replaced/i)) {
+    suggestedAge = 'new';
+    suggestedPriority = 'low';
+  }
+  
+  // Priority refinement based on specific keywords
+  if (combinedText.match(/urgent|immediate|critical|emergency|life.?safety|panic|exit.*door/i)) {
+    suggestedPriority = 'urgent';
+  }
+  else if (combinedText.match(/near.?term|primary.*concern|leak|failing|end.?of.?life|replacement.*planning|increasing.*failure/i)) {
+    suggestedPriority = 'high';
+  }
+  else if (combinedText.match(/plan|anticipated|future|routine|maintenance/i) && !combinedText.match(/urgent|immediate/i)) {
+    if (suggestedPriority === 'urgent') suggestedPriority = 'high';
+  }
+  else if (combinedText.match(/cosmetic|selective|minor|inspection|readiness|tenant.*improvement/i)) {
+    suggestedPriority = 'low';
+  }
+  
+  // Specific system overrides
+  if (combinedText.match(/roof/i) && combinedText.match(/leak|replacement|beyond|epdm.*primary|shingle.*replacement/i)) {
+    if (suggestedAge === 'at-beyond' || suggestedAge === 'critical' || suggestedAge === 'mixed-beyond') {
+      suggestedPriority = 'urgent';
+    } else {
+      suggestedPriority = 'high';
+    }
+  }
+  
+  if (combinedText.match(/mechanical|hvac|rtu/i) && combinedText.match(/failing|end.*life|beyond|limited.*remaining/i)) {
+    suggestedPriority = 'high';
+  }
+  
+  // Apply suggestions
+  const ageField = document.getElementById('tradeAge');
+  const priorityField = document.getElementById('tradePriority');
+  
+  if (suggestedAge) {
+    ageField.value = suggestedAge;
+    ageField.style.background = '#fef3c7';
+    setTimeout(() => ageField.style.background = '', 2000);
+  }
+  
+  if (suggestedPriority) {
+    priorityField.value = suggestedPriority;
+    priorityField.style.background = '#fef3c7';
+    setTimeout(() => priorityField.style.background = '', 2000);
+  }
+  
+  // Show notification
+  if (suggestedAge || suggestedPriority) {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      z-index: 10000;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    `;
+    notification.textContent = `✓ Auto-detected: ${getAgeLabel(suggestedAge)} • ${getPriorityLabel(suggestedPriority)}`;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => notification.remove(), 3000);
+  }
+}
+
+function getProjectAllocation(projectId) {
+  const project = state.projects.find(p => p.id === projectId);
+  return (state.totalBudget * project.allocation) / 100;
+}
+
+function getProjectScopes(projectId) {
+  const project = state.projects.find(p => p.id === projectId);
+  return project.trades.reduce((sum, t) => sum + t.budget, 0);
+}
+
+// Modal Functions
+function openEditModal(projectId, tradeId = null) {
+  const modal = document.getElementById('editTradeModal');
+  const project = state.projects.find(p => p.id === projectId);
+  
+  state.currentEditProject = projectId;
+  state.currentEditTrade = tradeId;
+  
+  if (tradeId) {
+    // Edit existing
+    const trade = project.trades.find(t => t.id === tradeId);
+    document.getElementById('modalTitle').textContent = 'Edit Scope Item';
+    document.getElementById('tradeName').value = trade.name;
+    document.getElementById('tradeBudget').value = trade.budget;
+    document.getElementById('tradeDescription').value = trade.description || '';
+    document.getElementById('tradeBasis').value = trade.basis || '';
+    document.getElementById('tradeAge').value = trade.age || '';
+    document.getElementById('tradePriority').value = trade.priority || 'medium';
+    document.getElementById('deleteBtn').style.display = 'block';
+  } else {
+    // Add new
+    document.getElementById('modalTitle').textContent = 'Add New Scope Item';
+    document.getElementById('tradeForm').reset();
+    document.getElementById('tradePriority').value = 'medium';
+    document.getElementById('deleteBtn').style.display = 'none';
+  }
+  
+  modal.classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('editTradeModal').classList.remove('active');
+  document.getElementById('tradeForm').reset();
+  state.currentEditTrade = null;
+  state.currentEditProject = null;
+}
+
+function editTotalBudget() {
+  const modal = document.getElementById('editBudgetModal');
+  const input = document.getElementById('totalBudgetInput');
+  
+  input.value = state.totalBudget.toFixed(2);
+  updateBudgetPreview();
+  
+  modal.classList.add('active');
+  
+  // Focus input after animation
+  setTimeout(() => input.focus(), 100);
+}
+
+function closeBudgetModal() {
+  document.getElementById('editBudgetModal').classList.remove('active');
+}
+
+function updateBudgetPreview() {
+  const newBudget = parseFloat(document.getElementById('totalBudgetInput').value) || 0;
+  const preview = document.getElementById('budgetPreview');
+  
+  const html = state.projects.map(project => {
+    const allocated = (newBudget * project.allocation) / 100;
+    return `
+      <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--gray-200);">
+        <span style="font-weight: 600;">${project.name} (${project.allocation.toFixed(1)}%)</span>
+        <span style="color: var(--primary); font-weight: 700;">${formatCurrency(allocated)}</span>
+      </div>
+    `;
+  }).join('');
+  
+  preview.innerHTML = html;
+}
+
+function saveTotalBudget(event) {
+  if (event) event.preventDefault();
+  
+  const budgetInput = document.getElementById('totalBudgetInput').value;
+  const newBudget = Validator.sanitizeNumber(budgetInput, 0);
+  
+  const validation = Validator.validateBudget(newBudget);
+  
+  if (!validation.valid) {
+    showNotification('Invalid budget: ' + validation.errors.join('. '), 'error');
+    return;
+  }
+  
+  if (newBudget <= 0) {
+    showNotification('Budget must be greater than zero', 'error');
+    return;
+  }
+  
+  const oldBudget = state.totalBudget;
+  state.totalBudget = newBudget;
+  closeBudgetModal();
+  renderAll();
+  showNotification(`Budget updated from ${formatCurrency(oldBudget)} to ${formatCurrency(newBudget)}`, 'success');
+}
+
+function saveTrade() {
+  const name = document.getElementById('tradeName').value.trim();
+  const budgetInput = document.getElementById('tradeBudget').value;
+  const description = document.getElementById('tradeDescription').value.trim();
+  const basis = document.getElementById('tradeBasis').value.trim();
+  const age = document.getElementById('tradeAge').value;
+  const priority = document.getElementById('tradePriority').value;
+  
+  // Validation
+  const errors = [];
+  
+  if (!Validator.isNonEmptyString(name)) {
+    errors.push('Scope name is required');
+  }
+  
+  if (!age) {
+    errors.push('Age/Condition status is required');
+  }
+  
+  const budget = Validator.sanitizeNumber(budgetInput, 0);
+  const budgetValidation = Validator.validateBudget(budget);
+  
+  if (!budgetValidation.valid) {
+    errors.push(...budgetValidation.errors);
+  }
+  
+  // Show errors if any
+  if (errors.length > 0) {
+    showNotification(errors.join('. '), 'error');
+    return;
+  }
+  
+  const project = state.projects.find(p => p.id === state.currentEditProject);
+  
+  if (state.currentEditTrade) {
+    // Update existing
+    const trade = project.trades.find(t => t.id === state.currentEditTrade);
+    trade.name = name;
+    trade.budget = budget;
+    trade.description = description;
+    trade.basis = basis;
+    trade.age = age;
+    trade.priority = priority;
+  } else {
+    // Add new - use intelligent color assignment
+    const newTrade = {
+      id: `${state.currentEditProject}-${Date.now()}`,
+      name,
+      budget,
+      description,
+      basis,
+      age,
+      priority,
+      color: getTradeColor(name)
+    };
+    project.trades.push(newTrade);
+  }
+  
+  closeModal();
+  renderAll();
+  
+  // Explicitly save to localStorage to ensure budget is persisted
+  saveToLocalStorage();
+  
+  showNotification('Scope item saved successfully', 'success');
+}
+
+function deleteCurrentTrade() {
+  if (!confirm('Are you sure you want to delete this scope item?')) return;
+  
+  const project = state.projects.find(p => p.id === state.currentEditProject);
+  project.trades = project.trades.filter(t => t.id !== state.currentEditTrade);
+  
+  closeModal();
+  renderAll();
+}
+
+// Delete scope item directly (without opening modal)
+function deleteScopeItem(projectId, tradeId) {
+  const project = state.projects.find(p => p.id === projectId);
+  const trade = project.trades.find(t => t.id === tradeId);
+  
+  if (!confirm(`Are you sure you want to delete "${trade.name}"?\n\nBudget: ${formatCurrency(trade.budget)}\n\nThis action cannot be undone.`)) {
+    return;
+  }
+  
+  project.trades = project.trades.filter(t => t.id !== tradeId);
+  renderAll();
+  showNotification('Scope item deleted successfully', 'success');
+}
+
+// Delete property
+function deleteProperty(projectId) {
+  const project = state.projects.find(p => p.id === projectId);
+  const scopeCount = project.trades.length;
+  const totalBudget = project.trades.reduce((sum, t) => sum + t.budget, 0);
+  
+  let confirmMsg = `Are you sure you want to delete "${project.name}"?\n\n`;
+  confirmMsg += `• ${scopeCount} scope item${scopeCount !== 1 ? 's' : ''}\n`;
+  confirmMsg += `• ${formatCurrency(totalBudget)} total budget\n`;
+  confirmMsg += `• ${project.allocation.toFixed(2)}% allocation\n\n`;
+  confirmMsg += `This action cannot be undone.`;
+  
+  if (!confirm(confirmMsg)) {
+    return;
+  }
+  
+  // Remove property from state
+  state.projects = state.projects.filter(p => p.id !== projectId);
+  
+  // Redistribute allocation proportionally among remaining properties
+  if (state.projects.length > 0) {
+    const deletedAllocation = project.allocation;
+    const remainingTotal = state.projects.reduce((sum, p) => sum + p.allocation, 0);
+    
+    if (remainingTotal > 0) {
+      state.projects.forEach(p => {
+        p.allocation = p.allocation + (p.allocation / remainingTotal * deletedAllocation);
+      });
+    } else {
+      // Equal distribution if all were zero
+      const equalShare = 100 / state.projects.length;
+      state.projects.forEach(p => {
+        p.allocation = equalShare;
+      });
+    }
+  }
+  
+  renderAll();
+  showNotification(`Property "${project.name}" deleted successfully`, 'success');
+}
+
+// Open edit property modal
+function openEditPropertyModal(projectId) {
+  const project = state.projects.find(p => p.id === projectId);
+  if (!project) return;
+  
+  // Create overlay
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.id = 'editPropertyOverlay';
+  overlay.onclick = closeEditPropertyModal;
+  
+  // Create modal
+  const modal = document.createElement('div');
+  modal.className = 'modal';
+  modal.id = 'editPropertyModal';
+  modal.onclick = (e) => e.stopPropagation();
+  
+  modal.innerHTML = `
+    <div class="modal-header">
+      <h3 style="margin: 0; color: var(--gray-900);">✏️ Edit Property</h3>
+      <button class="modal-close" onclick="closeEditPropertyModal()" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Property Name</label>
+        <input 
+          type="text" 
+          id="editPropertyName" 
+          class="form-input" 
+          value="${project.name}"
+          placeholder="Enter property name"
+        />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Address</label>
+        <input 
+          type="text" 
+          id="editPropertyAddress" 
+          class="form-input" 
+          value="${project.address}"
+          placeholder="Enter address"
+        />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Color</label>
+        <input 
+          type="color" 
+          id="editPropertyColor" 
+          class="form-input" 
+          value="${project.color}"
+          style="height: 50px; cursor: pointer;"
+        />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeEditPropertyModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="savePropertyEdit(${projectId})">Save Changes</button>
+    </div>
+  `;
+  
+  document.body.appendChild(overlay);
+  document.body.appendChild(modal);
+  
+  // Focus first input
+  setTimeout(() => document.getElementById('editPropertyName').focus(), 100);
+}
+
+// Close edit property modal
+function closeEditPropertyModal() {
+  const overlay = document.getElementById('editPropertyOverlay');
+  const modal = document.getElementById('editPropertyModal');
+  if (overlay) overlay.remove();
+  if (modal) modal.remove();
+}
+
+// Save property edits
+function savePropertyEdit(projectId) {
+  const project = state.projects.find(p => p.id === projectId);
+  
+  const name = document.getElementById('editPropertyName').value.trim();
+  const address = document.getElementById('editPropertyAddress').value.trim();
+  const color = document.getElementById('editPropertyColor').value;
+  
+  // Validation
+  if (!name) {
+    showNotification('Please enter a property name', 'error');
+    return;
+  }
+  
+  // Check for duplicate names (excluding current property)
+  const duplicate = state.projects.find(p => p.id !== projectId && p.name.toLowerCase() === name.toLowerCase());
+  if (duplicate) {
+    showNotification('A property with this name already exists', 'error');
+    return;
+  }
+  
+  // Update property
+  project.name = name;
+  project.address = address;
+  project.color = color;
+  
+  closeEditPropertyModal();
+  renderAll();
+  showNotification('Property updated successfully', 'success');
+}
+
+// Render Functions
+function renderPropertyMiniCards() {
+  const container = document.getElementById('propertyMiniCards');
+  
+  const html = state.projects.map(project => {
+    const allocated = getProjectAllocation(project.id);
+    const scopes = getProjectScopes(project.id);
+    const remaining = allocated - scopes;
+    const util = allocated > 0 ? (scopes / allocated * 100) : 0;
+    
+    return `
+      <div class="property-mini-card">
+        <div class="property-mini-header">
+          <div class="property-mini-name">${project.name}</div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <button class="btn-icon btn-sm" onclick="editAllocation(${project.id})" title="Edit allocation percentage" aria-label="Edit ${project.name} allocation" style="width: 1.75rem; height: 1.75rem; padding: 0; font-size: 0.75rem; background: white; border: 1px solid var(--gray-300);">
+              ✏️
+            </button>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: ${project.color};"></div>
+          </div>
+        </div>
+        <div class="property-mini-stats">
+          <div class="mini-stat">
+            <div class="mini-stat-label">Allocation</div>
+            <div class="mini-stat-value" style="color: var(--primary); font-weight: 700;">${project.allocation.toFixed(2)}%</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Allocated</div>
+            <div class="mini-stat-value">${formatCurrency(allocated)}</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Committed</div>
+            <div class="mini-stat-value">${formatCurrency(scopes)}</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Available</div>
+            <div class="mini-stat-value" style="color: ${remaining >= 0 ? 'var(--success)' : 'var(--danger)'}">${formatCurrency(remaining)}</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Utilization</div>
+            <div class="mini-stat-value">${util.toFixed(1)}%</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  container.innerHTML = html;
+}
+
+// Edit allocation percentage manually
+function editAllocation(projectId) {
+  const project = state.projects.find(p => p.id === projectId);
+  if (!project) return;
+  
+  const modal = `
+    <div class="modal-backdrop active" id="editAllocationBackdrop" onclick="closeEditAllocation()"></div>
+    <div class="modal active" id="editAllocationModal" role="dialog" aria-labelledby="edit-allocation-title" aria-modal="true" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="edit-allocation-title">Edit Budget Allocation</h2>
+        <button class="modal-close" onclick="closeEditAllocation()" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 1.5rem; color: var(--gray-600);">
+          Adjust the budget allocation percentage for <strong>${project.name}</strong>. 
+          Other properties will be automatically adjusted to maintain 100% total.
+        </p>
+        
+        <div class="form-group">
+          <label class="form-label required">Allocation Percentage</label>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <input 
+              type="number" 
+              class="form-input" 
+              id="allocationInput" 
+              value="${project.allocation.toFixed(2)}" 
+              min="1" 
+              max="98" 
+              step="0.01"
+              style="flex: 1;"
+              aria-label="Allocation percentage"
+            >
+            <span style="font-size: 1.25rem; font-weight: 600; color: var(--gray-700);">%</span>
+          </div>
+          <p class="form-hint">Enter a value between 1% and 98% (supports 0.01% precision)</p>
+        </div>
+        
+        <div style="background: var(--gray-50); padding: 1rem; border-radius: 0.5rem; margin-top: 1rem;">
+          <div style="font-size: 0.875rem; font-weight: 600; color: var(--gray-700); margin-bottom: 0.5rem;">
+            Budget Impact:
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+            <span style="color: var(--gray-600);">Current Allocation:</span>
+            <span style="font-weight: 600;" id="currentAllocationAmount">${formatCurrency(getProjectAllocation(projectId))}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--gray-600);">New Allocation:</span>
+            <span style="font-weight: 700; color: var(--primary);" id="newAllocationAmount">${formatCurrency(getProjectAllocation(projectId))}</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeEditAllocation()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveAllocationEdit(${projectId})">
+          <span>Save Changes</span>
+        </button>
+      </div>
+    </div>
+  `;
+  
+  document.body.insertAdjacentHTML('beforeend', modal);
+  
+  // Add input listener for live preview
+  setTimeout(() => {
+    const input = document.getElementById('allocationInput');
+    input.focus();
+    input.select();
+    
+    input.addEventListener('input', () => {
+      const newPct = parseFloat(input.value) || 0;
+      const newAmount = (state.totalBudget * newPct) / 100;
+      document.getElementById('newAllocationAmount').textContent = formatCurrency(newAmount);
+    });
+  }, 100);
+}
+
+function closeEditAllocation() {
+  const backdrop = document.getElementById('editAllocationBackdrop');
+  const modal = document.getElementById('editAllocationModal');
+  if (backdrop) backdrop.remove();
+  if (modal) modal.remove();
+}
+
+function saveAllocationEdit(projectId) {
+  const input = document.getElementById('allocationInput');
+  const newPct = parseFloat(input.value);
+  
+  // Validation
+  if (!Validator.isValidNumber(newPct)) {
+    showNotification('Please enter a valid percentage', 'error');
+    return;
+  }
+  
+  if (newPct < 1 || newPct > 98) {
+    showNotification('Allocation must be between 1% and 98%', 'error');
+    return;
+  }
+  
+  // Save allocation state for undo
+  saveAllocationState();
+  
+  const project = state.projects.find(p => p.id === projectId);
+  const oldPct = project.allocation;
+  const difference = newPct - oldPct;
+  
+  // Set new allocation
+  project.allocation = newPct;
+  
+  // Distribute the difference across other projects
+  const otherProjects = state.projects.filter(p => p.id !== projectId);
+  const totalOther = otherProjects.reduce((sum, p) => sum + p.allocation, 0);
+  
+  otherProjects.forEach(p => {
+    const proportion = totalOther > 0 ? p.allocation / totalOther : 1 / otherProjects.length;
+    p.allocation = p.allocation - (difference * proportion);
+  });
+  
+  // Normalize to exactly 100%
+  const total = state.projects.reduce((sum, p) => sum + p.allocation, 0);
+  state.projects.forEach(p => {
+    p.allocation = (p.allocation / total) * 100;
+  });
+  
+  closeEditAllocation();
+  renderAll();
+  
+  showNotification(`${project.name} allocation updated to ${newPct.toFixed(2)}%`, 'success');
+}
+
+function renderProjects() {
+  const container = document.getElementById('projectsContainer');
+  
+  const html = state.projects.map(project => {
+    const allocated = getProjectAllocation(project.id);
+    const scopes = getProjectScopes(project.id);
+    const remaining = allocated - scopes;
+    const util = allocated > 0 ? (scopes / allocated * 100) : 0;
+    const isOver = remaining < 0;
+    
+    const tradesHtml = project.trades.map(trade => `
+      <div class="trade-item" data-trade-id="${trade.id}" style="--trade-color: ${trade.color}">
+        <div class="trade-content">
+          <div class="trade-info">
+            <div class="trade-name">${trade.name}</div>
+            ${trade.description ? `<div class="trade-description">${trade.description}</div>` : ''}
+            ${trade.basis ? `<div class="trade-basis">${trade.basis}</div>` : ''}
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap;">
+              ${trade.age ? `
+                <span class="trade-badge" style="background: ${getAgeBadgeColor(trade.age)}15; color: ${getAgeBadgeColor(trade.age)}; border: 1px solid ${getAgeBadgeColor(trade.age)}40;">
+                  🕐 ${getAgeLabel(trade.age)}
+                </span>
+              ` : ''}
+              ${trade.priority ? `
+                <span class="trade-badge" style="background: ${getPriorityColor(trade.priority)}15; color: ${getPriorityColor(trade.priority)}; border: 1px solid ${getPriorityColor(trade.priority)}40;">
+                  ${trade.priority === 'urgent' ? '🔴' : trade.priority === 'high' ? '🟠' : trade.priority === 'medium' ? '🟡' : '🟢'} ${getPriorityLabel(trade.priority)}
+                </span>
+              ` : ''}
+            </div>
+          </div>
+          <div class="trade-amount-section">
+            <div class="trade-amount">${formatCurrency(trade.budget)}</div>
+            <div class="trade-actions">
+              <button class="btn-icon-small" onclick="event.stopPropagation(); openEditModal(${project.id}, '${trade.id}')" title="Edit scope item" aria-label="Edit scope item">
+                ✏️
+              </button>
+              <button class="btn-icon-small" onclick="event.stopPropagation(); deleteScopeItem(${project.id}, '${trade.id}')" title="Delete scope item" aria-label="Delete scope item">
+                🗑️
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    
+    return `
+      <div class="project-card ${isOver ? 'over-budget' : ''}">
+        <div class="project-header" style="background: linear-gradient(135deg, ${project.color}, ${project.color}dd);">
+          <div class="project-title-row">
+            <div>
+              <div class="project-name">${project.name}</div>
+              <div class="project-address">${project.address}</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div class="project-allocation-badge">
+                <div class="allocation-percentage">${project.allocation.toFixed(2)}%</div>
+                <div class="allocation-amount">${formatCurrency(allocated)}</div>
+              </div>
+              <button class="btn-icon-small btn-icon-white" onclick="openEditPropertyModal(${project.id})" title="Edit property" aria-label="Edit property">
+                ✏️
+              </button>
+              <button class="btn-icon-small btn-icon-white" onclick="deleteProperty(${project.id})" title="Delete property" aria-label="Delete property">
+                🗑️
+              </button>
+            </div>
+          </div>
+          
+          <div class="project-quick-stats">
+            <div class="quick-stat">
+              <div class="quick-stat-label">Scopes</div>
+              <div class="quick-stat-value">${project.trades.length}</div>
+            </div>
+            <div class="quick-stat">
+              <div class="quick-stat-label">Committed</div>
+              <div class="quick-stat-value">${formatCurrency(scopes)}</div>
+            </div>
+            <div class="quick-stat">
+              <div class="quick-stat-label">Utilization</div>
+              <div class="quick-stat-value">${util.toFixed(1)}%</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="project-body">
+          <div class="trades-header">
+            <div class="trades-title">Scope Items (${project.trades.length})</div>
+            <button class="btn btn-sm btn-primary" onclick="openEditModal(${project.id})">
+              <span>+</span> Add Item
+            </button>
+          </div>
+          
+          ${tradesHtml || '<p style="text-align: center; color: var(--gray-400); padding: 2rem;">No scope items yet. Click "Add Item" to get started.</p>'}
+          
+          <div class="project-summary">
+            <div class="summary-row">
+              <span class="summary-label">Allocated Budget</span>
+              <span class="summary-value">${formatCurrency(allocated)}</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-label">Total Committed</span>
+              <span class="summary-value">${formatCurrency(scopes)}</span>
+            </div>
+            <div class="summary-row total">
+              <span class="summary-label">Available Funds</span>
+              <span class="summary-value ${remaining >= 0 ? 'positive' : 'negative'}">${formatCurrency(remaining)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  container.innerHTML = html;
+  
+  // Apply filters after rendering
+  setTimeout(() => applyFilters(), 100);
+}
+
+function updateDashboardStats() {
+  const totalScopes = state.projects.reduce((sum, p) => sum + getProjectScopes(p.id), 0);
+  const available = state.totalBudget - totalScopes;
+  const commitPct = state.totalBudget > 0 ? (totalScopes / state.totalBudget * 100) : 0;
+  const availPct = state.totalBudget > 0 ? (available / state.totalBudget * 100) : 0;
+  
+  // Count scope items with budgets
+  const allTrades = state.projects.flatMap(p => p.trades);
+  const fundedTrades = allTrades.filter(t => t.budget > 0);
+  
+  // Priority breakdown
+  const priorityCounts = {
+    urgent: allTrades.filter(t => t.priority === 'urgent').length,
+    high: allTrades.filter(t => t.priority === 'high').length,
+    medium: allTrades.filter(t => t.priority === 'medium').length,
+    low: allTrades.filter(t => t.priority === 'low').length
+  };
+  
+  const urgentBudget = allTrades.filter(t => t.priority === 'urgent').reduce((sum, t) => sum + t.budget, 0);
+  const highBudget = allTrades.filter(t => t.priority === 'high').reduce((sum, t) => sum + t.budget, 0);
+  const criticalBudget = urgentBudget + highBudget;
+  
+  document.getElementById('statTotalBudget').textContent = formatCurrency(state.totalBudget);
+  document.getElementById('statCommitted').textContent = formatCurrency(totalScopes);
+  document.getElementById('statCommitPct').textContent = `${commitPct.toFixed(1)}%`;
+  document.getElementById('statScopeCount').textContent = fundedTrades.length;
+  document.getElementById('statAvailable').textContent = formatCurrency(available);
+  document.getElementById('statAvailPct').textContent = `${availPct.toFixed(1)}%`;
+  
+  // Priority counts
+  document.getElementById('urgentCount').textContent = priorityCounts.urgent;
+  document.getElementById('highCount').textContent = priorityCounts.high;
+  document.getElementById('mediumCount').textContent = priorityCounts.medium;
+  document.getElementById('lowCount').textContent = priorityCounts.low;
+  
+  // Critical items text
+  const criticalCount = priorityCounts.urgent + priorityCounts.high;
+  let criticalText = '';
+  if (criticalCount === 0) {
+    criticalText = 'No critical items';
+  } else if (criticalBudget > 0) {
+    criticalText = `${criticalCount} critical items • ${formatCurrency(criticalBudget)}`;
+  } else {
+    criticalText = `${criticalCount} critical items (unbud budgeted)`;
+  }
+  document.getElementById('criticalItemsText').textContent = criticalText;
+  
+  // Update status
+  const badge = document.getElementById('statBadge');
+  
+  if (commitPct < 25) {
+    badge.className = 'stat-badge badge-success';
+    badge.textContent = 'Planning Phase';
+  } else if (commitPct < 75) {
+    badge.className = 'stat-badge badge-success';
+    badge.textContent = 'On Track';
+  } else if (commitPct < 100) {
+    badge.className = 'stat-badge badge-warning';
+    badge.textContent = 'Near Capacity';
+  } else {
+    badge.className = 'stat-badge badge-danger';
+    badge.textContent = 'Over Budget!';
+  }
+  
+  // Update allocation bar
+  state.projects.forEach((project, idx) => {
+    const allocated = getProjectAllocation(project.id);
+    document.getElementById(`segPct${project.id}`).textContent = `${project.allocation.toFixed(2)}%`;
+    document.getElementById(`segAmt${project.id}`).textContent = formatCurrency(allocated);
+    document.getElementById(`segment${project.id}`).style.flex = `0 0 ${project.allocation}%`;
+  });
+}
+
+function renderAll() {
+  try {
+    updateDashboardStats();
+    renderPropertyMiniCards();
+    renderProjects();
+    renderCharts();
+    
+    // Update allocation bar colors from state
+    updateAllocationBarColors();
+    
+    // Priority analysis is optional - only render if section exists
+    const prioritySection = document.getElementById('priorityBudgetBars');
+    if (prioritySection) {
+      renderPriorityAnalysis();
+    }
+    
+    saveToLocalStorage(); // Auto-save after every change
+  } catch (error) {
+    console.error('Error in renderAll:', error);
+    console.error('Error stack:', error.stack);
+    // Only show notification for critical errors, not on every render
+    // Most errors are non-critical and app continues working
+  }
+}
+
+// Update allocation bar segment colors from state
+function updateAllocationBarColors() {
+  state.projects.forEach((project, idx) => {
+    const segment = document.getElementById(`segment${idx + 1}`);
+    if (segment) {
+      const lightColor = lightenColor(project.color, 20);
+      segment.style.background = `linear-gradient(135deg, ${project.color}, ${lightColor})`;
+    }
+  });
+}
+
+// Helper function to lighten colors for gradients
+function lightenColor(color, percent) {
+  const num = parseInt(color.replace('#', ''), 16);
+  const amt = Math.round(2.55 * percent);
+  const R = Math.min(255, (num >> 16) + amt);
+  const G = Math.min(255, ((num >> 8) & 0x00FF) + amt);
+  const B = Math.min(255, (num & 0x0000FF) + amt);
+  return '#' + (0x1000000 + (R * 0x10000) + (G * 0x100) + B).toString(16).slice(1);
+}
+
+// Save current allocation state to history
+function saveAllocationState() {
+  const currentState = state.projects.map(p => p.allocation);
+  state.allocationHistory.push([...currentState]);
+  
+  // Limit history size
+  if (state.allocationHistory.length > state.maxHistorySize) {
+    state.allocationHistory.shift();
+  }
+  
+  // Enable undo button
+  const undoBtn = document.getElementById('undoBtn');
+  if (undoBtn) {
+    undoBtn.disabled = false;
+    undoBtn.style.opacity = '1';
+  }
+}
+
+// Undo last allocation change
+function undoAllocation() {
+  if (state.allocationHistory.length === 0) return;
+  
+  const previousState = state.allocationHistory.pop();
+  
+  state.projects.forEach((project, idx) => {
+    project.allocation = previousState[idx];
+  });
+  
+  // Disable undo button if no more history
+  if (state.allocationHistory.length === 0) {
+    const undoBtn = document.getElementById('undoBtn');
+    if (undoBtn) {
+      undoBtn.disabled = true;
+      undoBtn.style.opacity = '0.5';
+    }
+  }
+  
+  renderAll();
+  showNotification('Allocation restored', 'success');
+}
+
+// Chart instances
+let portfolioChart = null;
+let utilizationChart = null;
+let allScopesChart = null;
+let propertyCharts = {};
+
+// Render all charts
+function renderCharts() {
+  renderPortfolioAllocationChart();
+  renderUtilizationChart();
+  renderAllScopesChart();
+  renderPropertyCharts();
+}
+
+// Portfolio Allocation Pie Chart
+function renderPortfolioAllocationChart() {
+  const ctx = document.getElementById('portfolioAllocationChart');
+  if (!ctx) return;
+  
+  const data = state.projects.map(p => ({
+    name: p.name,
+    value: getProjectAllocation(p.id),
+    color: p.color,
+    percentage: p.allocation
+  }));
+  
+  if (portfolioChart) {
+    portfolioChart.destroy();
+  }
+  
+  portfolioChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: data.map(d => d.name),
+      datasets: [{
+        data: data.map(d => d.value),
+        backgroundColor: data.map(d => d.color),
+        borderWidth: 2,
+        borderColor: '#fff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              const label = context.label || '';
+              const value = formatCurrency(context.parsed);
+              const percentage = data[context.dataIndex].percentage.toFixed(1);
+              return `${label}: ${value} (${percentage}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+  
+  // Render legend
+  const legendHtml = data.map(d => `
+    <div class="legend-item-chart">
+      <div class="legend-color-dot" style="background: ${d.color}"></div>
+      <div class="legend-label-chart">${d.name}</div>
+      <div class="legend-value-chart">${formatCurrency(d.value)}</div>
+    </div>
+  `).join('');
+  
+  document.getElementById('portfolioLegend').innerHTML = legendHtml;
+}
+
+// Budget Utilization Chart
+function renderUtilizationChart() {
+  const ctx = document.getElementById('utilizationChart');
+  if (!ctx) return;
+  
+  const totalAllocated = state.projects.reduce((sum, p) => sum + getProjectAllocation(p.id), 0);
+  const totalCommitted = state.projects.reduce((sum, p) => sum + getProjectScopes(p.id), 0);
+  const totalAvailable = totalAllocated - totalCommitted;
+  
+  if (utilizationChart) {
+    utilizationChart.destroy();
+  }
+  
+  utilizationChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Committed', 'Available'],
+      datasets: [{
+        data: [totalCommitted, Math.max(0, totalAvailable)],
+        backgroundColor: ['#3b82f6', '#10b981'],
+        borderWidth: 2,
+        borderColor: '#fff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              const label = context.label || '';
+              const value = formatCurrency(context.parsed);
+              const percentage = ((context.parsed / totalAllocated) * 100).toFixed(1);
+              return `${label}: ${value} (${percentage}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+  
+  // Render stats
+  const utilizationPct = totalAllocated > 0 ? (totalCommitted / totalAllocated * 100) : 0;
+  const statsHtml = `
+    <div class="chart-stat-item">
+      <div class="chart-stat-label">Committed</div>
+      <div class="chart-stat-value">${formatCurrency(totalCommitted)}</div>
+    </div>
+    <div class="chart-stat-item">
+      <div class="chart-stat-label">Available</div>
+      <div class="chart-stat-value" style="color: ${totalAvailable >= 0 ? 'var(--success)' : 'var(--danger)'}">${formatCurrency(totalAvailable)}</div>
+    </div>
+    <div class="chart-stat-item">
+      <div class="chart-stat-label">Utilization</div>
+      <div class="chart-stat-value">${utilizationPct.toFixed(1)}%</div>
+    </div>
+    <div class="chart-stat-item">
+      <div class="chart-stat-label">Total Budget</div>
+      <div class="chart-stat-value">${formatCurrency(totalAllocated)}</div>
+    </div>
+  `;
+  
+  document.getElementById('utilizationStats').innerHTML = statsHtml;
+}
+
+// All Scopes Across Portfolio Chart
+function renderAllScopesChart() {
+  const ctx = document.getElementById('allScopesChart');
+  if (!ctx) return;
+  
+  // Collect all trades with budget > 0
+  const allTrades = [];
+  state.projects.forEach(project => {
+    project.trades.forEach(trade => {
+      if (trade.budget > 0) {
+        allTrades.push({
+          ...trade,
+          projectName: project.name,
+          projectColor: project.color
+        });
+      }
+    });
+  });
+  
+  // Sort by budget descending
+  allTrades.sort((a, b) => b.budget - a.budget);
+  
+  if (allScopesChart) {
+    allScopesChart.destroy();
+  }
+  
+  if (allTrades.length === 0) {
+    document.getElementById('allScopesChart').parentElement.innerHTML = `
+      <div class="no-data-message">
+        <div style="font-size: 3rem; opacity: 0.3;">📊</div>
+        <p>No scope items with budgets yet.</p>
+        <p style="margin-top: 0.5rem;">Add budget amounts to scope items to see the breakdown.</p>
+      </div>
+    `;
+    document.getElementById('scopeSummary').innerHTML = '';
+    return;
+  }
+  
+  allScopesChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: allTrades.map(t => `${t.projectName}: ${t.name}`),
+      datasets: [{
+        data: allTrades.map(t => t.budget),
+        backgroundColor: allTrades.map(t => t.color),
+        borderWidth: 2,
+        borderColor: '#fff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              const trade = allTrades[context.dataIndex];
+              const value = formatCurrency(context.parsed);
+              const total = allTrades.reduce((sum, t) => sum + t.budget, 0);
+              const percentage = ((context.parsed / total) * 100).toFixed(1);
+              return `${trade.projectName} - ${trade.name}: ${value} (${percentage}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+  
+  // Render scope summary
+  const summaryHtml = `
+    <div class="scope-summary-grid">
+      ${allTrades.map(trade => `
+        <div class="scope-summary-item" style="--trade-color: ${trade.color}">
+          <div class="scope-summary-info">
+            <div class="scope-summary-name">${trade.name}</div>
+            <div class="scope-summary-property">${trade.projectName}</div>
+          </div>
+          <div class="scope-summary-amount">${formatCurrency(trade.budget)}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  
+  document.getElementById('scopeSummary').innerHTML = summaryHtml;
+}
+
+// Per-Property Charts
+function renderPropertyCharts() {
+  const container = document.getElementById('propertyChartsGrid');
+  
+  const html = state.projects.map(project => {
+    const allocated = getProjectAllocation(project.id);
+    const scopes = getProjectScopes(project.id);
+    const remaining = allocated - scopes;
+    const util = allocated > 0 ? (scopes / allocated * 100) : 0;
+    
+    const trades = project.trades.filter(t => t.budget > 0);
+    const canvasId = `propertyChart${project.id}`;
+    
+    return `
+      <div class="property-chart-card">
+        <div class="property-chart-header">
+          <div class="property-color-indicator" style="background: ${project.color}">
+            ${project.id}
+          </div>
+          <div class="property-chart-title">
+            <h4>${project.name}</h4>
+            <p>${trades.length} scope item${trades.length !== 1 ? 's' : ''} committed</p>
+          </div>
+        </div>
+        
+        <div class="property-chart-body">
+          <div class="property-chart-visual">
+            <canvas id="${canvasId}" style="max-height: 200px;"></canvas>
+          </div>
+          
+          <div class="property-chart-stats">
+            <div class="property-stat-row">
+              <span class="property-stat-label">Allocated</span>
+              <span class="property-stat-value">${formatCurrency(allocated)}</span>
+            </div>
+            <div class="property-stat-row">
+              <span class="property-stat-label">Committed</span>
+              <span class="property-stat-value">${formatCurrency(scopes)}</span>
+            </div>
+            <div class="property-stat-row">
+              <span class="property-stat-label">Available</span>
+              <span class="property-stat-value ${remaining >= 0 ? 'positive' : 'negative'}">${formatCurrency(remaining)}</span>
+            </div>
+            <div class="property-stat-row">
+              <span class="property-stat-label">Utilization</span>
+              <span class="property-stat-value">${util.toFixed(1)}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  container.innerHTML = html;
+  
+  // Render individual property charts
+  state.projects.forEach(project => {
+    renderPropertyChart(project.id);
+  });
+}
+
+function renderPropertyChart(projectId) {
+  const canvasId = `propertyChart${projectId}`;
+  const ctx = document.getElementById(canvasId);
+  if (!ctx) return;
+  
+  const project = state.projects.find(p => p.id === projectId);
+  const trades = project.trades.filter(t => t.budget > 0);
+  
+  // Destroy existing chart
+  if (propertyCharts[projectId]) {
+    propertyCharts[projectId].destroy();
+  }
+  
+  if (trades.length === 0) {
+    ctx.parentElement.innerHTML = `
+      <div class="no-data-message" style="padding: 2rem 1rem;">
+        <div style="font-size: 2rem; opacity: 0.3;">📊</div>
+        <p style="font-size: 0.8125rem;">No committed scopes</p>
+      </div>
+    `;
+    return;
+  }
+  
+  propertyCharts[projectId] = new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: trades.map(t => t.name),
+      datasets: [{
+        data: trades.map(t => t.budget),
+        backgroundColor: trades.map(t => t.color),
+        borderWidth: 2,
+        borderColor: '#fff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            boxWidth: 12,
+            font: {
+              size: 10
+            },
+            padding: 8,
+            generateLabels: function(chart) {
+              const data = chart.data;
+              return data.labels.map((label, i) => {
+                const value = data.datasets[0].data[i];
+                const total = data.datasets[0].data.reduce((a, b) => a + b, 0);
+                const percentage = ((value / total) * 100).toFixed(1);
+                return {
+                  text: `${label} (${percentage}%)`,
+                  fillStyle: data.datasets[0].backgroundColor[i],
+                  hidden: false,
+                  index: i
+                };
+              });
+            }
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return formatCurrency(context.parsed);
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+// Allocation Bar Drag
+function initAllocationBarDrag() {
+  const bar = document.getElementById('allocationBar');
+  const handles = document.querySelectorAll('.segment-handle');
+  const preview = document.getElementById('allocationPreview');
+  const previewContent = document.getElementById('previewContent');
+  
+  let isDragging = false;
+  let currentHandleIndex = null;
+  let startX = 0;
+  let startAllocations = [];
+  let hoverTimeout = null;
+  let animationFrameId = null;
+  let lastUpdateTime = 0;
+  
+  function getClientX(e) {
+    return e.touches ? e.touches[0].clientX : e.clientX;
+  }
+  
+  function getClientY(e) {
+    return e.touches ? e.touches[0].clientY : e.clientY;
+  }
+  
+  function showPreview(e, newAllocations) {
+    const x = getClientX(e);
+    const y = getClientY(e);
+    
+    const html = newAllocations.map((alloc, idx) => {
+      const project = state.projects[idx];
+      const amount = (state.totalBudget * alloc) / 100;
+      const change = alloc - project.allocation;
+      const changeColor = change > 0 ? '#10b981' : change < 0 ? '#ef4444' : '#6b7280';
+      
+      return `
+        <div style="display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.375rem 0; border-bottom: 1px solid var(--gray-200); font-size: 0.8125rem;">
+          <div style="font-weight: 600; color: var(--gray-700);">${project.name}</div>
+          <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <span style="font-weight: 700;">${alloc.toFixed(2)}%</span>
+            <span style="color: ${changeColor}; font-weight: 600; min-width: 50px; text-align: right;">
+              ${change > 0 ? '+' : ''}${change.toFixed(2)}%
+            </span>
+            <span style="color: var(--gray-500);">${formatCurrency(amount)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+    
+    previewContent.innerHTML = html;
+    preview.style.display = 'block';
+    preview.style.left = `${x + 20}px`;
+    preview.style.top = `${y - 80}px`;
+  }
+  
+  function hidePreview() {
+    preview.style.display = 'none';
+  }
+  
+  function startDrag(e, handleIndex) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    // Save state before drag
+    saveAllocationState();
+    
+    isDragging = true;
+    currentHandleIndex = handleIndex;
+    startX = getClientX(e);
+    startAllocations = state.projects.map(p => p.allocation);
+    
+    document.body.style.cursor = 'ew-resize';
+    document.body.style.userSelect = 'none';
+    hidePreview();
+  }
+  
+  function performDrag(e) {
+    if (!isDragging || currentHandleIndex === null) return;
+    
+    e.preventDefault();
+    
+    // Cancel any pending animation frame
+    if (animationFrameId) {
+      cancelAnimationFrame(animationFrameId);
+    }
+    
+    // Use requestAnimationFrame for smooth 60fps updates
+    animationFrameId = requestAnimationFrame(() => {
+      const currentTime = performance.now();
+      
+      // Throttle to max 60fps (16.67ms between updates)
+      if (currentTime - lastUpdateTime < 16) return;
+      lastUpdateTime = currentTime;
+      
+      updateDragPosition(e);
+    });
+  }
+  
+  function updateDragPosition(e) {
+    const barRect = bar.getBoundingClientRect();
+    const barWidth = barRect.width;
+    const currentX = getClientX(e);
+    const deltaX = currentX - startX;
+    
+    // ULTRA-FINE SENSITIVITY: Divide by 3 for very small, precise increments (0.01% precision)
+    const deltaPercent = (deltaX / barWidth) * 100 * 0.33;
+    
+    const newAllocations = [...startAllocations];
+    const leftIndex = currentHandleIndex - 1;
+    const rightIndex = currentHandleIndex;
+    
+    newAllocations[leftIndex] = startAllocations[leftIndex] + deltaPercent;
+    newAllocations[rightIndex] = startAllocations[rightIndex] - deltaPercent;
+    
+    const minPercent = 1;
+    if (newAllocations[leftIndex] < minPercent) {
+      newAllocations[rightIndex] = newAllocations[rightIndex] - (minPercent - newAllocations[leftIndex]);
+      newAllocations[leftIndex] = minPercent;
+    }
+    if (newAllocations[rightIndex] < minPercent) {
+      newAllocations[leftIndex] = newAllocations[leftIndex] - (minPercent - newAllocations[rightIndex]);
+      newAllocations[rightIndex] = minPercent;
+    }
+    
+    const total = newAllocations.reduce((sum, val) => sum + val, 0);
+    const normalized = newAllocations.map(val => (val / total) * 100);
+    
+    // Update state
+    state.projects.forEach((project, idx) => {
+      project.allocation = normalized[idx];
+    });
+    
+    // PERFORMANCE: Only update the allocation bar segments during drag, not everything
+    updateAllocationBarOnly(normalized);
+  }
+  
+  // Fast update - only changes allocation bar segments
+  function updateAllocationBarOnly(allocations) {
+    state.projects.forEach((project, idx) => {
+      const segment = document.getElementById(`segment${idx + 1}`);
+      const pctElement = document.getElementById(`segPct${idx + 1}`);
+      const amtElement = document.getElementById(`segAmt${idx + 1}`);
+      
+      if (segment && pctElement && amtElement) {
+        const pct = allocations[idx];
+        const amount = (state.totalBudget * pct) / 100;
+        
+        // Get lighter shade for gradient (add 20% brightness)
+        const lightColor = lightenColor(project.color, 20);
+        
+        segment.style.flex = `0 0 ${pct}%`;
+        segment.style.background = `linear-gradient(135deg, ${project.color}, ${lightColor})`;
+        pctElement.textContent = `${pct.toFixed(2)}%`;
+        amtElement.textContent = formatCurrency(amount);
+      }
+    });
+  }
+  
+  function endDrag() {
+    if (!isDragging) return;
+    
+    // Cancel any pending animation frame
+    if (animationFrameId) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
+    }
+    
+    isDragging = false;
+    currentHandleIndex = null;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+    
+    // NOW do full render after drag completes
+    renderAll();
+  }
+  
+  handles.forEach((handle, index) => {
+    const handleIndex = parseInt(handle.dataset.handle);
+    handle.addEventListener('mousedown', (e) => startDrag(e, handleIndex));
+    handle.addEventListener('touchstart', (e) => startDrag(e, handleIndex), { passive: false });
+    handle.addEventListener('mouseenter', (e) => {
+      if (!isDragging) {
+        showPreview(e, state.projects.map(p => p.allocation));
+      }
+    });
+    handle.addEventListener('mouseleave', () => {
+      if (!isDragging) {
+        clearTimeout(hoverTimeout);
+        hidePreview();
+      }
+    });
+  });
+  
+  document.addEventListener('mousemove', performDrag);
+  document.addEventListener('mouseup', endDrag);
+  document.addEventListener('touchmove', performDrag, { passive: false });
+  document.addEventListener('touchend', endDrag);
+}
+
+// Filter Functions
+function getSystemType(tradeName) {
+  const name = tradeName.toLowerCase();
+  if (name.includes('roof')) return 'roof';
+  if (name.includes('mechanical') || name.includes('hvac') || name.includes('rtu')) return 'mechanical';
+  if (name.includes('electrical')) return 'electrical';
+  if (name.includes('exterior') || name.includes('masonry') || name.includes('sealant') || name.includes('envelope')) return 'exterior';
+  if (name.includes('asphalt') || name.includes('parking') || name.includes('paving') || name.includes('pavement')) return 'asphalt';
+  if (name.includes('concrete') || name.includes('sidewalk')) return 'concrete';
+  if (name.includes('safety') || name.includes('ada')) return 'safety';
+  if (name.includes('door') || name.includes('exit') || name.includes('panic') || name.includes('hardware')) return 'door';
+  if (name.includes('interior') || name.includes('tenant') || name.includes('insulation') || name.includes('ti')) return 'interior';
+  return 'other';
+}
+
+function matchesFilters(trade, projectId) {
+  const filters = {
+    search: document.getElementById('filterSearch').value.toLowerCase(),
+    property: document.getElementById('filterProperty').value,
+    priority: document.getElementById('filterPriority').value,
+    age: document.getElementById('filterAge').value,
+    system: document.getElementById('filterSystem').value,
+    budget: document.getElementById('filterBudget').value
+  };
+  
+  // Search filter
+  if (filters.search) {
+    const searchText = `${trade.name} ${trade.description} ${trade.basis}`.toLowerCase();
+    if (!searchText.includes(filters.search)) return false;
+  }
+  
+  // Property filter
+  if (filters.property && projectId.toString() !== filters.property) return false;
+  
+  // Priority filter
+  if (filters.priority && trade.priority !== filters.priority) return false;
+  
+  // Age/Condition filter
+  if (filters.age && trade.age !== filters.age) return false;
+  
+  // System type filter
+  if (filters.system) {
+    const systemType = getSystemType(trade.name);
+    if (systemType !== filters.system) return false;
+  }
+  
+  // Budget status filter
+  if (filters.budget) {
+    if (filters.budget === 'budgeted' && trade.budget <= 0) return false;
+    if (filters.budget === 'unbudgeted' && trade.budget > 0) return false;
+    if (filters.budget === 'high-cost' && trade.budget <= 50000) return false;
+    if (filters.budget === 'medium-cost' && (trade.budget < 10000 || trade.budget > 50000)) return false;
+    if (filters.budget === 'low-cost' && trade.budget >= 10000) return false;
+  }
+  
+  return true;
+}
+
+function applyFilters() {
+  let totalVisible = 0;
+  let totalItems = 0;
+  
+  state.projects.forEach(project => {
+    let visibleInProject = 0;
+    
+    project.trades.forEach(trade => {
+      totalItems++;
+      const tradeElement = document.querySelector(`.trade-item[data-trade-id="${trade.id}"]`);
+      
+      if (tradeElement) {
+        if (matchesFilters(trade, project.id)) {
+          tradeElement.classList.remove('filtered-hidden');
+          visibleInProject++;
+          totalVisible++;
+        } else {
+          tradeElement.classList.add('filtered-hidden');
+        }
+      }
+    });
+    
+    // Update project card opacity if all items filtered
+    const projectCard = document.querySelector(`.project-card:has([onclick*="openEditModal(${project.id}"])`);
+    if (projectCard) {
+      if (visibleInProject === 0 && project.trades.length > 0) {
+        projectCard.classList.add('all-filtered');
+      } else {
+        projectCard.classList.remove('all-filtered');
+      }
+    }
+  });
+  
+  // Update filter count
+  document.getElementById('filteredCount').textContent = totalVisible;
+  document.getElementById('totalCount').textContent = totalItems;
+  
+  // Highlight active filters
+  const hasActiveFilters = document.getElementById('filterSearch').value ||
+                          document.getElementById('filterProperty').value ||
+                          document.getElementById('filterPriority').value ||
+                          document.getElementById('filterAge').value ||
+                          document.getElementById('filterSystem').value ||
+                          document.getElementById('filterBudget').value;
+  
+  if (hasActiveFilters && totalVisible < totalItems) {
+    document.getElementById('filterCount').style.background = '#dbeafe';
+    document.getElementById('filterCount').style.borderLeft = '3px solid var(--primary)';
+  } else {
+    document.getElementById('filterCount').style.background = 'var(--gray-100)';
+    document.getElementById('filterCount').style.borderLeft = 'none';
+  }
+}
+
+function clearFilters() {
+  document.getElementById('filterSearch').value = '';
+  document.getElementById('filterProperty').value = '';
+  document.getElementById('filterPriority').value = '';
+  document.getElementById('filterAge').value = '';
+  document.getElementById('filterSystem').value = '';
+  document.getElementById('filterBudget').value = '';
+  
+  applyFilters();
+  showNotification('Filters cleared', 'success');
+}
+
+// Priority Analysis Rendering
+function renderPriorityAnalysis() {
+  const allTrades = state.projects.flatMap(p => p.trades);
+  
+  // Budget by Priority
+  const priorityBudgets = {
+    urgent: allTrades.filter(t => t.priority === 'urgent').reduce((sum, t) => sum + t.budget, 0),
+    high: allTrades.filter(t => t.priority === 'high').reduce((sum, t) => sum + t.budget, 0),
+    medium: allTrades.filter(t => t.priority === 'medium').reduce((sum, t) => sum + t.budget, 0),
+    low: allTrades.filter(t => t.priority === 'low').reduce((sum, t) => sum + t.budget, 0)
+  };
+  
+  const totalPriorityBudget = Object.values(priorityBudgets).reduce((a, b) => a + b, 0);
+  
+  const priorityBarsHtml = [
+    { key: 'urgent', label: '🔴 Urgent', color: '#ef4444', lightColor: '#fca5a5' },
+    { key: 'high', label: '🟠 High', color: '#f97316', lightColor: '#fdba74' },
+    { key: 'medium', label: '🟡 Medium', color: '#eab308', lightColor: '#fde047' },
+    { key: 'low', label: '🟢 Low', color: '#10b981', lightColor: '#6ee7b7' }
+  ].map(priority => {
+    const amount = priorityBudgets[priority.key];
+    const pct = totalPriorityBudget > 0 ? (amount / totalPriorityBudget * 100) : 0;
+    const count = allTrades.filter(t => t.priority === priority.key).length;
+    
+    return `
+      <div class="bar-item">
+        <div class="bar-header">
+          <span class="bar-label">${priority.label} <span style="color: var(--gray-400);">(${count} items)</span></span>
+          <span class="bar-value">${formatCurrency(amount)}</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill ${amount === 0 ? 'empty' : ''}" style="width: ${Math.max(pct, amount > 0 ? 10 : 0)}%; background: linear-gradient(90deg, ${priority.color}, ${priority.lightColor});">
+            ${pct > 0 ? pct.toFixed(1) + '%' : amount > 0 ? '<10%' : '—'}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  document.getElementById('priorityBudgetBars').innerHTML = priorityBarsHtml;
+  
+  // Condition Status
+  const conditionBudgets = {};
+  allTrades.forEach(t => {
+    if (!conditionBudgets[t.age]) conditionBudgets[t.age] = 0;
+    conditionBudgets[t.age] += t.budget;
+  });
+  
+  const totalConditionBudget = Object.values(conditionBudgets).reduce((a, b) => a + b, 0);
+  
+  const conditionBarsHtml = [
+    { key: 'critical', label: '🔴 Critical', color: '#991b1b' },
+    { key: 'at-beyond', label: '🟠 At/Beyond Life', color: '#dc2626' },
+    { key: 'mixed-beyond', label: '🟠 Mixed (Beyond)', color: '#ef4444' },
+    { key: 'aged', label: '🟡 Original/Aged', color: '#f59e0b' },
+    { key: 'mixed-aging', label: '🟡 Mixed (Aging)', color: '#f97316' },
+    { key: 'fair', label: '🟢 Fair', color: '#84cc16' },
+    { key: 'good', label: '🟢 Good', color: '#22c55e' },
+    { key: 'new', label: '🟢 New', color: '#10b981' }
+  ].filter(cond => conditionBudgets[cond.key]).map(cond => {
+    const amount = conditionBudgets[cond.key] || 0;
+    const pct = totalConditionBudget > 0 ? (amount / totalConditionBudget * 100) : 0;
+    const count = allTrades.filter(t => t.age === cond.key).length;
+    
+    return `
+      <div class="bar-item">
+        <div class="bar-header">
+          <span class="bar-label">${cond.label} <span style="color: var(--gray-400);">(${count})</span></span>
+          <span class="bar-value">${formatCurrency(amount)}</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: ${Math.max(pct, 10)}%; background: ${cond.color};">
+            ${pct.toFixed(1)}%
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  document.getElementById('conditionBars').innerHTML = conditionBarsHtml || '<p style="color: var(--gray-400); text-align: center; padding: 2rem;">No data available</p>';
+  
+  // System Type Breakdown
+  const systemBudgets = {};
+  allTrades.forEach(t => {
+    let systemType = 'Other';
+    const name = t.name.toLowerCase();
+    
+    if (name.includes('roof')) systemType = 'Roofing';
+    else if (name.includes('mechanical') || name.includes('hvac') || name.includes('rtu')) systemType = 'Mechanical';
+    else if (name.includes('electrical')) systemType = 'Electrical';
+    else if (name.includes('exterior') || name.includes('masonry') || name.includes('sealant')) systemType = 'Exterior/Envelope';
+    else if (name.includes('asphalt') || name.includes('parking')) systemType = 'Asphalt/Paving';
+    else if (name.includes('concrete') || name.includes('sidewalk')) systemType = 'Concrete';
+    else if (name.includes('safety') || name.includes('ada')) systemType = 'Safety/ADA';
+    else if (name.includes('door') || name.includes('exit')) systemType = 'Doors/Hardware';
+    else if (name.includes('interior') || name.includes('tenant') || name.includes('insulation')) systemType = 'Interior/TI';
+    
+    if (!systemBudgets[systemType]) systemBudgets[systemType] = 0;
+    systemBudgets[systemType] += t.budget;
+  });
+  
+  const totalSystemBudget = Object.values(systemBudgets).reduce((a, b) => a + b, 0);
+  const sortedSystems = Object.entries(systemBudgets).sort((a, b) => b[1] - a[1]);
+  
+  const systemBarsHtml = sortedSystems.map(([system, amount]) => {
+    const pct = totalSystemBudget > 0 ? (amount / totalSystemBudget * 100) : 0;
+    const color = getTradeColor(system);
+    
+    return `
+      <div class="bar-item">
+        <div class="bar-header">
+          <span class="bar-label">${system}</span>
+          <span class="bar-value">${formatCurrency(amount)}</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill ${amount === 0 ? 'empty' : ''}" style="width: ${Math.max(pct, amount > 0 ? 10 : 0)}%; background: ${color};">
+            ${pct > 0 ? pct.toFixed(1) + '%' : amount > 0 ? '<10%' : '—'}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  document.getElementById('systemTypeBars').innerHTML = systemBarsHtml || '<p style="color: var(--gray-400); text-align: center; padding: 2rem;">No data available</p>';
+  
+  // Timeline Planning
+  const urgentItems = allTrades.filter(t => t.priority === 'urgent' && t.budget > 0);
+  const highItems = allTrades.filter(t => t.priority === 'high' && t.budget > 0);
+  const mediumItems = allTrades.filter(t => t.priority === 'medium' && t.budget > 0);
+  
+  const urgentTotal = urgentItems.reduce((sum, t) => sum + t.budget, 0);
+  const highTotal = highItems.reduce((sum, t) => sum + t.budget, 0);
+  const mediumTotal = mediumItems.reduce((sum, t) => sum + t.budget, 0);
+  
+  let timelineHtml = '';
+  
+  if (urgentTotal > 0) {
+    timelineHtml += `
+      <div class="timeline-item urgent">
+        <div class="timeline-header">🔴 Immediate Action (0-3 Months)</div>
+        <div class="timeline-details">${urgentItems.length} items • ${formatCurrency(urgentTotal)} • Requires immediate attention</div>
+      </div>
+    `;
+  }
+  
+  if (highTotal > 0) {
+    timelineHtml += `
+      <div class="timeline-item high">
+        <div class="timeline-header">🟠 Short-Term Planning (3-12 Months)</div>
+        <div class="timeline-details">${highItems.length} items • ${formatCurrency(highTotal)} • Plan within current year</div>
+      </div>
+    `;
+  }
+  
+  if (mediumTotal > 0) {
+    timelineHtml += `
+      <div class="timeline-item medium">
+        <div class="timeline-header">🟡 Medium-Term Planning (1-3 Years)</div>
+        <div class="timeline-details">${mediumItems.length} items • ${formatCurrency(mediumTotal)} • Schedule for future budgets</div>
+      </div>
+    `;
+  }
+  
+  if (!timelineHtml) {
+    timelineHtml = '<p style="color: var(--gray-400); text-align: center; padding: 2rem;">Add budgets to see timeline recommendations</p>';
+  }
+  
+  document.getElementById('timelinePlan').innerHTML = timelineHtml;
+  
+  // Show/hide the entire Priority Analysis section based on whether there's budget data
+  const prioritySection = document.getElementById('priorityAnalysisSection');
+  if (prioritySection) {
+    if (totalPriorityBudget > 0) {
+      prioritySection.style.display = 'block';
+    } else {
+      prioritySection.style.display = 'none';
+    }
+  }
+}
+
+// Enhanced notification system
+function showNotification(message, type = 'info') {
+  const container = document.getElementById('notificationContainer') || createNotificationContainer();
+  
+  const notification = document.createElement('div');
+  notification.className = 'notification';
+  notification.setAttribute('role', 'alert');
+  notification.setAttribute('aria-live', 'polite');
+  
+  // Icon based on type
+  const icons = {
+    success: '✓',
+    error: '✕',
+    warning: '⚠',
+    info: 'ℹ'
+  };
+  
+  // Color based on type
+  const colors = {
+    success: '#10b981',
+    error: '#ef4444',
+    warning: '#f59e0b',
+    info: '#06b6d4'
+  };
+  
+  notification.style.cssText = `
+    background: white;
+    border-left: 4px solid ${colors[type]};
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 300px;
+    max-width: 400px;
+    animation: slideInRight 0.3s ease;
+  `;
+  
+  notification.innerHTML = `
+    <span style="color: ${colors[type]}; font-size: 1.25rem; flex-shrink: 0;">${icons[type]}</span>
+    <span style="flex: 1; font-size: 0.875rem; color: #374151;">${message}</span>
+  `;
+  
+  container.appendChild(notification);
+  
+  // Auto-remove after delay
+  const duration = type === 'error' ? 5000 : 3000;
+  setTimeout(() => {
+    notification.style.animation = 'slideOutRight 0.3s ease';
+    setTimeout(() => notification.remove(), 300);
+  }, duration);
+}
+
+function createNotificationContainer() {
+  const container = document.createElement('div');
+  container.id = 'notificationContainer';
+  container.style.cssText = `
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+  `;
+  container.setAttribute('aria-live', 'polite');
+  container.setAttribute('aria-atomic', 'true');
+  
+  // Add animations
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes slideInRight {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    @keyframes slideOutRight {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+    }
+    .notification {
+      pointer-events: auto;
+    }
+  `;
+  document.head.appendChild(style);
+  
+  document.body.appendChild(container);
+  return container;
+}
+
+// Helper functions
+function showHelp() {
+  const helpText = `🏗️ CONSTRUCTION BUDGET MANAGER - HELP GUIDE
+
+📝 EDITING FEATURES:
+• Click "Total Budget" card to change portfolio budget
+• Click any scope item to edit details, budget, priority, and condition
+• Use "+ Add Item" button to create new scopes
+• Drag dividers in allocation bar to adjust property percentages
+• Hover over dividers to preview allocation changes
+• Use "🔄 Auto" button to auto-detect age/priority from descriptions
+
+🔍 FILTERING:
+• Search across names, descriptions, and PCR basis
+• Filter by property, priority, condition, system type, or budget range
+• Combine multiple filters for precise results
+• Click "Clear Filters" to reset all
+
+📄 PDF EXPORT:
+• Click PDF button for export options
+• Choose "Current View" to export filtered items only
+• Choose "Full Report" to export everything
+• Toggle charts and details inclusion
+• Active filters shown in PDF header
+
+💾 DATA MANAGEMENT:
+• Auto-save: Changes save to browser automatically
+• Save Now (💾): Downloads backup JSON file
+• Load Data (📁): Import previously saved files or other project data
+• Reset (🔄): Restore default Indiana Portfolio template
+• All data stored locally for privacy
+• Share file with others - they can import different data
+
+⌨️  KEYBOARD SHORTCUTS:
+• Ctrl/Cmd + S - Save and download backup
+• Ctrl/Cmd + P - Export to PDF
+• Ctrl/Cmd + Z - Undo last allocation change
+• Ctrl/Cmd + K - Focus search filter
+• Esc - Close any open modal
+
+📱 MOBILE FEATURES:
+• Fully responsive on all devices
+• Touch-friendly controls
+• Vertical layout on small screens
+• All features available on mobile
+
+♿ ACCESSIBILITY:
+• Tab to navigate
+• Screen reader compatible
+• Keyboard accessible
+• High contrast support
+
+Need help? All changes are safe and reversible!`;
+
+  alert(helpText);
+  showNotification('Press Ctrl+S to save, Ctrl+P to export PDF', 'info');
+}
+
+function exportData() {
+  const dataStr = JSON.stringify(state, null, 2);
+  const dataBlob = new Blob([dataStr], { type: 'application/json' });
+  const url = URL.createObjectURL(dataBlob);
+  const link = document.createElement('a');
+  const date = new Date().toISOString().split('T')[0];
+  link.href = url;
+  link.download = `construction-budget-${date}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+  
+  showNotification('Data exported successfully!', 'success');
+}
+
+function saveNow() {
+  // Save to localStorage
+  saveToLocalStorage();
+  
+  // Also trigger file download
+  exportData();
+  
+  // Show confirmation
+  showNotification('✓ Data saved to browser and file downloaded!', 'success');
+}
+
+function exportPDF() {
+  // Show export options modal
+  showExportOptions();
+}
+
+function showExportOptions() {
+  const modal = `
+    <div class="modal-backdrop active" id="exportOptionsBackdrop">
+      <div class="modal active" id="exportOptionsModal" style="max-width: 600px; position: relative; z-index: 1001;">
+        <div class="modal-header" style="background: linear-gradient(135deg, #2563eb, #3b82f6); color: white; border: none;">
+          <div>
+            <h2 class="modal-title" style="color: white; margin-bottom: 0.25rem;">📄 Export Your Budget Report</h2>
+            <p style="font-size: 0.875rem; opacity: 0.9; margin: 0;">Create a professional PDF document in seconds</p>
+          </div>
+          <button class="modal-close" onclick="closeExportOptions()" aria-label="Close" style="color: white; opacity: 0.9;">✕</button>
+        </div>
+        <div class="modal-body" style="padding: 2rem; overflow-y: auto; max-height: calc(90vh - 180px);">
+          
+          <!-- Report Scope Section -->
+          <div style="margin-bottom: 2rem;">
+            <h3 style="font-size: 1rem; font-weight: 600; color: var(--gray-900); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+              <span style="font-size: 1.25rem;">🎯</span>
+              What to Export
+            </h3>
+            
+            <div style="display: grid; gap: 0.75rem;">
+              <!-- Full Report Option -->
+              <label class="export-option-card" onclick="document.getElementById('exportFull').checked = true;">
+                <input type="radio" name="exportType" id="exportFull" value="full" checked style="margin-right: 0.75rem;">
+                <div style="flex: 1;">
+                  <div style="font-weight: 600; color: var(--gray-900); margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                    📊 Complete Report
+                    <span style="background: #10b981; color: white; font-size: 0.625rem; padding: 0.125rem 0.5rem; border-radius: 9999px; font-weight: 600;">RECOMMENDED</span>
+                  </div>
+                  <div style="font-size: 0.875rem; color: var(--gray-600);">
+                    All properties, all scope items, and complete data
+                  </div>
+                </div>
+              </label>
+              
+              <!-- Current View Option -->
+              <label class="export-option-card" onclick="document.getElementById('exportCurrent').checked = true;">
+                <input type="radio" name="exportType" id="exportCurrent" value="current" style="margin-right: 0.75rem;">
+                <div style="flex: 1;">
+                  <div style="font-weight: 600; color: var(--gray-900); margin-bottom: 0.25rem;">
+                    🔍 Filtered View
+                  </div>
+                  <div style="font-size: 0.875rem; color: var(--gray-600);">
+                    Only items currently visible based on your active filters
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+          
+          <!-- Content Options Section -->
+          <div style="margin-bottom: 2rem;">
+            <h3 style="font-size: 1rem; font-weight: 600; color: var(--gray-900); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+              <span style="font-size: 1.25rem;">⚙️</span>
+              What to Include
+            </h3>
+            
+            <div style="display: grid; gap: 0.75rem;">
+              <!-- Charts Option -->
+              <label class="export-checkbox-card">
+                <input type="checkbox" id="includeCharts" checked style="margin-right: 0.75rem; width: 20px; height: 20px; cursor: pointer;">
+                <div style="flex: 1;">
+                  <div style="font-weight: 600; color: var(--gray-900); margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                    📈 Charts & Visual Analytics
+                    <span style="background: #f59e0b; color: white; font-size: 0.625rem; padding: 0.125rem 0.5rem; border-radius: 9999px; font-weight: 600;">PROFESSIONAL</span>
+                  </div>
+                  <div style="font-size: 0.875rem; color: var(--gray-600);">
+                    Pie charts, bar graphs, and visual breakdowns (adds 3 pages)
+                  </div>
+                </div>
+              </label>
+              
+              <!-- Details Option -->
+              <label class="export-checkbox-card">
+                <input type="checkbox" id="includeDetails" checked style="margin-right: 0.75rem; width: 20px; height: 20px; cursor: pointer;">
+                <div style="flex: 1;">
+                  <div style="font-weight: 600; color: var(--gray-900); margin-bottom: 0.25rem;">
+                    📝 Detailed Descriptions
+                  </div>
+                  <div style="font-size: 0.875rem; color: var(--gray-600);">
+                    Full scope descriptions, PCR basis, and condition details
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+          
+          <!-- Preview Info -->
+          <div style="background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2px solid #3b82f6; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem;">
+            <div style="display: flex; align-items: start; gap: 0.75rem;">
+              <span style="font-size: 1.5rem;">💡</span>
+              <div>
+                <div style="font-weight: 600; color: #1e40af; margin-bottom: 0.25rem;">What You'll Get</div>
+                <ul style="font-size: 0.875rem; color: #1e40af; margin: 0; padding-left: 1.25rem;">
+                  <li>Professional multi-page PDF report</li>
+                  <li>Executive summary with key metrics</li>
+                  <li>Property-by-property breakdown</li>
+                  <li>Priority and condition analysis</li>
+                  <li>Ready to print or email to stakeholders</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        <div class="modal-footer" style="background: var(--gray-50); padding: 1.25rem 2rem;">
+          <button class="btn btn-secondary" onclick="closeExportOptions()" style="padding: 0.625rem 1.5rem;">
+            Cancel
+          </button>
+          <button class="btn btn-primary" onclick="generatePDF()" style="padding: 0.625rem 2rem; background: linear-gradient(135deg, #2563eb, #3b82f6); border: none; box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);">
+            <span style="font-size: 1.25rem;">📄</span>
+            <span style="font-weight: 600;">Generate PDF Report</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <style>
+    .export-option-card {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: white;
+    }
+    
+    .export-option-card:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    
+    .export-option-card:has(input:checked) {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    
+    .export-checkbox-card {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: white;
+    }
+    
+    .export-checkbox-card:hover {
+      border-color: var(--primary);
+      background: #f9fafb;
+    }
+    
+    .export-checkbox-card:has(input:checked) {
+      border-color: var(--primary);
+      background: #f9fafb;
+    }
+    </style>
+  `;
+  
+  document.body.insertAdjacentHTML('beforeend', modal);
+  
+  // Add click handler to backdrop after it's inserted
+  setTimeout(() => {
+    const backdrop = document.getElementById('exportOptionsBackdrop');
+    if (backdrop) {
+      backdrop.addEventListener('click', function(e) {
+        // Close if clicking backdrop directly (not the modal or its children)
+        if (e.target === backdrop) {
+          closeExportOptions();
+        }
+      });
+    }
+  }, 0);
+}
+
+function closeExportOptions() {
+  const backdrop = document.getElementById('exportOptionsBackdrop');
+  if (backdrop) backdrop.remove();
+  // Modal is inside backdrop, so removing backdrop removes everything
+}
+
+function generatePDF() {
+  const exportType = document.querySelector('input[name="exportType"]:checked').value;
+  const includeCharts = document.getElementById('includeCharts').checked;
+  const includeDetails = document.getElementById('includeDetails').checked;
+  
+  closeExportOptions();
+  
+  showNotification('Generating professional PDF report...', 'info');
+  
+  // Wait for libraries to load
+  setTimeout(async () => {
+    try {
+      // Check if jsPDF is available
+      if (typeof window.jspdf === 'undefined') {
+        throw new Error('PDF library not loaded. Please refresh the page and try again.');
+      }
+      
+      // Initialize jsPDF
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('p', 'mm', 'letter');
+      
+      let yPos = 20;
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 15;
+      const contentWidth = pageWidth - (margin * 2);
+      
+      // Helper function to check if new page is needed
+      const checkPageBreak = (neededSpace) => {
+        if (yPos + neededSpace > pageHeight - 20) {
+          doc.addPage();
+          yPos = 20;
+          return true;
+        }
+        return false;
+      };
+      
+      // ============================================================================
+      // COVER PAGE / HEADER
+      // ============================================================================
+      
+      // Title
+      doc.setFontSize(24);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(37, 99, 235); // Primary blue
+      doc.text('BSWAN HOME', margin, yPos);
+      yPos += 7;
+      
+      // Company subtitle
+      doc.setFontSize(12);
+      doc.setTextColor(75, 85, 99);
+      doc.text('Property Management & Capital Improvements', margin, yPos);
+      yPos += 6;
+      doc.text('Indiana Portfolio Division', margin, yPos);
+      yPos += 10;
+      
+      // Document title
+      doc.setFontSize(18);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(37, 99, 235);
+      doc.text('Capital Investment Proposal', margin, yPos);
+      yPos += 10;
+      
+      // Subtitle
+      doc.setFontSize(14);
+      doc.setTextColor(75, 85, 99);
+      doc.setFont('helvetica', 'normal');
+      doc.text('Portfolio Capital Planning Summary', margin, yPos);
+      yPos += 8;
+      
+      // Date and time
+      doc.setFontSize(10);
+      doc.setTextColor(107, 114, 128);
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-US', { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      doc.text(`Generated: ${dateStr}`, margin, yPos);
+      yPos += 3;
+      
+      // Report type
+      doc.text(`Report Type: ${exportType === 'current' ? 'Filtered View' : 'Full Report'}`, margin, yPos);
+      yPos += 10;
+      
+      // Divider line
+      doc.setDrawColor(229, 231, 235);
+      doc.line(margin, yPos, pageWidth - margin, yPos);
+      yPos += 10;
+      
+      // ============================================================================
+      // EXECUTIVE SUMMARY
+      // ============================================================================
+      
+      doc.setFontSize(16);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(17, 24, 39);
+      doc.text('Executive Summary', margin, yPos);
+      yPos += 8;
+      
+      // Budget overview
+      const totalBudget = state.totalBudget;
+      const totalCommitted = state.projects.reduce((sum, p) => sum + getProjectScopes(p.id), 0);
+      const totalAvailable = totalBudget - totalCommitted;
+      const utilizationPct = totalBudget > 0 ? (totalCommitted / totalBudget) * 100 : 0;
+      
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(55, 65, 81);
+      
+      const summaryData = [
+        ['Total Budget', formatCurrency(totalBudget)],
+        ['Committed Scopes', formatCurrency(totalCommitted) + ` (${utilizationPct.toFixed(1)}%)`],
+        ['Available Funds', formatCurrency(totalAvailable)],
+        ['Number of Properties', state.projects.length.toString()],
+        ['Total Scope Items', state.projects.reduce((sum, p) => sum + p.trades.length, 0).toString()]
+      ];
+      
+      doc.autoTable({
+        startY: yPos,
+        head: [['Metric', 'Value']],
+        body: summaryData,
+        theme: 'grid',
+        headStyles: { fillColor: [37, 99, 235], textColor: 255, fontStyle: 'bold' },
+        margin: { left: margin, right: margin },
+        columnStyles: {
+          0: { cellWidth: contentWidth * 0.5, fontStyle: 'bold' },
+          1: { cellWidth: contentWidth * 0.5, halign: 'right' }
+        }
+      });
+      
+      yPos = doc.lastAutoTable.finalY + 10;
+      
+      // ============================================================================
+      // PROPERTY ALLOCATIONS
+      // ============================================================================
+      
+      checkPageBreak(60);
+      
+      doc.setFontSize(16);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(17, 24, 39);
+      doc.text('Budget Allocation by Property', margin, yPos);
+      yPos += 8;
+      
+      const allocationData = state.projects.map(project => {
+        const allocated = getProjectAllocation(project.id);
+        const committed = getProjectScopes(project.id);
+        const available = allocated - committed;
+        const util = allocated > 0 ? (committed / allocated * 100) : 0;
+        
+        return [
+          project.name,
+          `${project.allocation.toFixed(2)}%`,
+          formatCurrency(allocated),
+          formatCurrency(committed),
+          formatCurrency(available),
+          `${util.toFixed(1)}%`
+        ];
+      });
+      
+      doc.autoTable({
+        startY: yPos,
+        head: [['Property', 'Allocation %', 'Allocated', 'Committed', 'Available', 'Utilization']],
+        body: allocationData,
+        theme: 'striped',
+        headStyles: { fillColor: [37, 99, 235], textColor: 255, fontStyle: 'bold', fontSize: 9 },
+        bodyStyles: { fontSize: 9 },
+        margin: { left: margin, right: margin },
+        columnStyles: {
+          0: { cellWidth: 45, fontStyle: 'bold' },
+          1: { cellWidth: 20, halign: 'center' },
+          2: { cellWidth: 25, halign: 'right' },
+          3: { cellWidth: 25, halign: 'right' },
+          4: { cellWidth: 25, halign: 'right' },
+          5: { cellWidth: 20, halign: 'center' }
+        }
+      });
+      
+      yPos = doc.lastAutoTable.finalY + 10;
+      
+      // ============================================================================
+      // DETAILED STATISTICS SECTION
+      // ============================================================================
+      
+      checkPageBreak(80);
+      
+      doc.setFontSize(16);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(17, 24, 39);
+      doc.text('Detailed Statistics & Analysis', margin, yPos);
+      yPos += 8;
+      
+      // Calculate detailed metrics
+      const totalScopes = state.projects.reduce((sum, p) => sum + p.trades.length, 0);
+      const scopesWithBudget = state.projects.reduce((sum, p) => {
+        return sum + p.trades.filter(t => t.budget > 0).length;
+      }, 0);
+      const avgBudgetPerScope = totalCommitted > 0 && scopesWithBudget > 0 
+        ? totalCommitted / scopesWithBudget 
+        : 0;
+      
+      // Calculate priority budgets (needed for charts and priority analysis)
+      const allTrades = state.projects.flatMap(p => p.trades);
+      const priorityBudgets = {
+        urgent: allTrades.filter(t => t.priority === 'urgent').reduce((sum, t) => sum + (t.budget || 0), 0),
+        high: allTrades.filter(t => t.priority === 'high').reduce((sum, t) => sum + (t.budget || 0), 0),
+        medium: allTrades.filter(t => t.priority === 'medium').reduce((sum, t) => sum + (t.budget || 0), 0),
+        low: allTrades.filter(t => t.priority === 'low').reduce((sum, t) => sum + (t.budget || 0), 0)
+      };
+      const totalPriorityBudget = Object.values(priorityBudgets).reduce((a, b) => a + b, 0);
+      
+      // Property-level metrics
+      const propertyMetrics = state.projects.map(project => {
+        const allocated = getProjectAllocation(project.id);
+        const committed = getProjectScopes(project.id);
+        const available = allocated - committed;
+        const util = allocated > 0 ? (committed / allocated * 100) : 0;
+        const scopeCount = project.trades.filter(t => t.budget > 0).length;
+        
+        return [
+          project.name,
+          formatCurrency(allocated),
+          formatCurrency(committed),
+          formatCurrency(available),
+          `${util.toFixed(1)}%`,
+          scopeCount.toString()
+        ];
+      });
+      
+      // Add detailed metrics table
+      doc.autoTable({
+        startY: yPos,
+        head: [['Property', 'Allocated', 'Committed', 'Available', 'Utilization', 'Active Scopes']],
+        body: propertyMetrics,
+        theme: 'striped',
+        headStyles: { fillColor: [37, 99, 235], textColor: 255, fontStyle: 'bold', fontSize: 9 },
+        bodyStyles: { fontSize: 9 },
+        margin: { left: margin, right: margin },
+        columnStyles: {
+          0: { fontStyle: 'bold', cellWidth: 35 },
+          1: { halign: 'right', cellWidth: 25 },
+          2: { halign: 'right', cellWidth: 25 },
+          3: { halign: 'right', cellWidth: 25 },
+          4: { halign: 'center', cellWidth: 20 },
+          5: { halign: 'center', cellWidth: 20 }
+        }
+      });
+      
+      yPos = doc.lastAutoTable.finalY + 10;
+      
+      // Portfolio-wide statistics
+      doc.setFontSize(12);
+      doc.setFont('helvetica', 'bold');
+      doc.text('Portfolio-Wide Metrics', margin, yPos);
+      yPos += 6;
+      
+      const portfolioStats = [
+        ['Total Scope Items', totalScopes.toString()],
+        ['Scopes with Budgets', scopesWithBudget.toString()],
+        ['Average Budget per Scope', formatCurrency(avgBudgetPerScope)],
+        ['Portfolio Utilization', `${utilizationPct.toFixed(1)}%`],
+        ['Remaining Capacity', formatCurrency(totalAvailable)],
+        ['Budget Status', totalCommitted > 0 ? 'Active' : 'Planning Phase']
+      ];
+      
+      doc.autoTable({
+        startY: yPos,
+        body: portfolioStats,
+        theme: 'plain',
+        bodyStyles: { fontSize: 10 },
+        margin: { left: margin, right: margin },
+        columnStyles: {
+          0: { fontStyle: 'bold', cellWidth: contentWidth * 0.5 },
+          1: { cellWidth: contentWidth * 0.5, halign: 'right' }
+        }
+      });
+      
+      yPos = doc.lastAutoTable.finalY + 10;
+      
+      // ============================================================================
+      // CHARTS & VISUAL ANALYTICS (if enabled)
+      // ============================================================================
+      
+      if (includeCharts && totalCommitted > 0) {
+        checkPageBreak(120);
+        
+        doc.setFontSize(16);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(17, 24, 39);
+        doc.text('Visual Analytics', margin, yPos);
+        yPos += 10;
+        
+        // Create a temporary canvas for charts
+        const canvas = document.createElement('canvas');
+        canvas.width = 600;
+        canvas.height = 400;
+        const ctx = canvas.getContext('2d');
+        
+        // Chart 1: Budget Allocation Pie Chart
+        doc.setFontSize(12);
+        doc.setFont('helvetica', 'bold');
+        doc.text('Budget Allocation by Property', margin, yPos);
+        yPos += 6;
+        
+        // Prepare data
+        const chartData = state.projects.map(p => ({
+          label: p.name,
+          value: getProjectAllocation(p.id),
+          color: p.color
+        })).filter(d => d.value > 0);
+        
+        if (chartData.length > 0) {
+          // Create pie chart
+          const pieChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+              labels: chartData.map(d => d.label),
+              datasets: [{
+                data: chartData.map(d => d.value),
+                backgroundColor: chartData.map(d => d.color),
+                borderWidth: 2,
+                borderColor: '#ffffff'
+              }]
+            },
+            options: {
+              responsive: false,
+              animation: false,
+              plugins: {
+                legend: {
+                  position: 'bottom',
+                  labels: { font: { size: 14 } }
+                }
+              }
+            }
+          });
+          
+          // Wait for chart to render
+          await new Promise(resolve => setTimeout(resolve, 100));
+          
+          // Add chart to PDF
+          const chartImage = canvas.toDataURL('image/png');
+          const chartWidth = contentWidth * 0.8;
+          const chartHeight = (chartWidth * canvas.height) / canvas.width;
+          
+          checkPageBreak(chartHeight + 10);
+          doc.addImage(chartImage, 'PNG', margin + (contentWidth - chartWidth) / 2, yPos, chartWidth, chartHeight);
+          yPos += chartHeight + 10;
+          
+          // Destroy chart
+          pieChart.destroy();
+        }
+        
+        // Chart 2: Budget Utilization Bar Chart
+        if (scopesWithBudget > 0) {
+          checkPageBreak(120);
+          
+          doc.setFontSize(12);
+          doc.setFont('helvetica', 'bold');
+          doc.text('Budget Utilization by Property', margin, yPos);
+          yPos += 6;
+          
+          // Clear canvas
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          
+          const utilizationData = state.projects.map(p => {
+            const allocated = getProjectAllocation(p.id);
+            const committed = getProjectScopes(p.id);
+            return {
+              label: p.name,
+              allocated: allocated,
+              committed: committed,
+              available: allocated - committed,
+              color: p.color
+            };
+          }).filter(d => d.allocated > 0);
+          
+          const barChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: utilizationData.map(d => d.label),
+              datasets: [
+                {
+                  label: 'Committed',
+                  data: utilizationData.map(d => d.committed),
+                  backgroundColor: utilizationData.map(d => d.color)
+                },
+                {
+                  label: 'Available',
+                  data: utilizationData.map(d => d.available),
+                  backgroundColor: '#e5e7eb'
+                }
+              ]
+            },
+            options: {
+              responsive: false,
+              animation: false,
+              scales: {
+                x: { stacked: true },
+                y: { 
+                  stacked: true,
+                  ticks: {
+                    callback: function(value) {
+                      return '$' + (value / 1000).toFixed(0) + 'K';
+                    }
+                  }
+                }
+              },
+              plugins: {
+                legend: {
+                  position: 'bottom',
+                  labels: { font: { size: 14 } }
+                }
+              }
+            }
+          });
+          
+          await new Promise(resolve => setTimeout(resolve, 100));
+          
+          const barChartImage = canvas.toDataURL('image/png');
+          const barChartWidth = contentWidth * 0.8;
+          const barChartHeight = (barChartWidth * canvas.height) / canvas.width;
+          
+          checkPageBreak(barChartHeight + 10);
+          doc.addImage(barChartImage, 'PNG', margin + (contentWidth - barChartWidth) / 2, yPos, barChartWidth, barChartHeight);
+          yPos += barChartHeight + 10;
+          
+          barChart.destroy();
+        }
+        
+        // Chart 3: Priority Distribution
+        const totalPriorityBudget = Object.values(priorityBudgets).reduce((a, b) => a + b, 0);
+        if (totalPriorityBudget > 0) {
+          checkPageBreak(120);
+          
+          doc.setFontSize(12);
+          doc.setFont('helvetica', 'bold');
+          doc.text('Budget Distribution by Priority', margin, yPos);
+          yPos += 6;
+          
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          
+          const priorityChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: ['Urgent', 'High', 'Medium', 'Low'],
+              datasets: [{
+                label: 'Budget Amount',
+                data: [
+                  priorityBudgets.urgent,
+                  priorityBudgets.high,
+                  priorityBudgets.medium,
+                  priorityBudgets.low
+                ],
+                backgroundColor: ['#dc2626', '#ea580c', '#eab308', '#10b981']
+              }]
+            },
+            options: {
+              responsive: false,
+              animation: false,
+              indexAxis: 'y',
+              scales: {
+                x: {
+                  ticks: {
+                    callback: function(value) {
+                      return '$' + (value / 1000).toFixed(0) + 'K';
+                    }
+                  }
+                }
+              },
+              plugins: {
+                legend: { display: false }
+              }
+            }
+          });
+          
+          await new Promise(resolve => setTimeout(resolve, 100));
+          
+          const priorityImage = canvas.toDataURL('image/png');
+          const priorityWidth = contentWidth * 0.8;
+          const priorityHeight = (priorityWidth * canvas.height) / canvas.width;
+          
+          checkPageBreak(priorityHeight + 10);
+          doc.addImage(priorityImage, 'PNG', margin + (contentWidth - priorityWidth) / 2, yPos, priorityWidth, priorityHeight);
+          yPos += priorityHeight + 10;
+          
+          priorityChart.destroy();
+        }
+        
+        // Clean up canvas
+        canvas.remove();
+      }
+      
+      // ============================================================================
+      // SCOPE ITEMS BY PROPERTY
+      // ============================================================================
+      
+      state.projects.forEach((project, projIndex) => {
+        const allocated = getProjectAllocation(project.id);
+        const committed = getProjectScopes(project.id);
+        const trades = project.trades.filter(t => t.budget > 0); // Only include items with budgets
+        
+        if (trades.length === 0) return;
+        
+        checkPageBreak(40);
+        
+        // Property header
+        doc.setFontSize(14);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(17, 24, 39);
+        doc.text(`${projIndex + 1}. ${project.name}`, margin, yPos);
+        yPos += 6;
+        
+        doc.setFontSize(9);
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(107, 114, 128);
+        doc.text(project.address, margin, yPos);
+        yPos += 4;
+        
+        doc.text(`Allocated: ${formatCurrency(allocated)} | Committed: ${formatCurrency(committed)} | ${trades.length} scope items`, margin, yPos);
+        yPos += 8;
+        
+        // Scope items table
+        const scopeData = trades.map(trade => {
+          const row = [
+            trade.name,
+            formatCurrency(trade.budget),
+            trade.priority ? getPriorityLabel(trade.priority) : 'N/A',
+            trade.age ? getAgeLabel(trade.age) : 'N/A'
+          ];
+          
+          if (includeDetails && trade.description) {
+            row.push(trade.description.substring(0, 100) + (trade.description.length > 100 ? '...' : ''));
+          }
+          
+          return row;
+        });
+        
+        const headers = ['Scope Item', 'Budget', 'Priority', 'Condition'];
+        if (includeDetails) {
+          headers.push('Description');
+        }
+        
+        const projectColor = hexToRgb(project.color);
+        
+        doc.autoTable({
+          startY: yPos,
+          head: [headers],
+          body: scopeData,
+          theme: 'striped',
+          headStyles: { 
+            fillColor: projectColor, 
+            textColor: 255, 
+            fontStyle: 'bold',
+            fontSize: 8
+          },
+          bodyStyles: { fontSize: 8 },
+          margin: { left: margin, right: margin },
+          columnStyles: includeDetails ? {
+            0: { cellWidth: 40, fontStyle: 'bold' },
+            1: { cellWidth: 25, halign: 'right' },
+            2: { cellWidth: 20, halign: 'center' },
+            3: { cellWidth: 25, halign: 'center' },
+            4: { cellWidth: 70 }
+          } : {
+            0: { cellWidth: 70, fontStyle: 'bold' },
+            1: { cellWidth: 35, halign: 'right' },
+            2: { cellWidth: 25, halign: 'center' },
+            3: { cellWidth: 30, halign: 'center' }
+          }
+        });
+        
+        yPos = doc.lastAutoTable.finalY + 8;
+        
+        // Property summary
+        doc.setFillColor(249, 250, 251);
+        doc.rect(margin, yPos, contentWidth, 12, 'F');
+        
+        doc.setFontSize(9);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(17, 24, 39);
+        doc.text(`${project.name} Total:`, margin + 3, yPos + 8);
+        doc.text(formatCurrency(committed), pageWidth - margin - 3, yPos + 8, { align: 'right' });
+        
+        yPos += 15;
+      });
+      
+      // ============================================================================
+      // PRIORITY BREAKDOWN (if data exists)
+      // ============================================================================
+      
+      if (totalPriorityBudget > 0) {
+        checkPageBreak(60);
+        
+        doc.setFontSize(16);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(17, 24, 39);
+        doc.text('Priority Analysis', margin, yPos);
+        yPos += 8;
+        
+        const priorityData = [
+          ['Urgent Priority', formatCurrency(priorityBudgets.urgent), `${((priorityBudgets.urgent / totalPriorityBudget) * 100).toFixed(1)}%`],
+          ['High Priority', formatCurrency(priorityBudgets.high), `${((priorityBudgets.high / totalPriorityBudget) * 100).toFixed(1)}%`],
+          ['Medium Priority', formatCurrency(priorityBudgets.medium), `${((priorityBudgets.medium / totalPriorityBudget) * 100).toFixed(1)}%`],
+          ['Low Priority', formatCurrency(priorityBudgets.low), `${((priorityBudgets.low / totalPriorityBudget) * 100).toFixed(1)}%`]
+        ];
+        
+        doc.autoTable({
+          startY: yPos,
+          head: [['Priority Level', 'Budget Amount', 'Percentage']],
+          body: priorityData,
+          theme: 'grid',
+          headStyles: { fillColor: [37, 99, 235], textColor: 255, fontStyle: 'bold' },
+          margin: { left: margin, right: margin },
+          columnStyles: {
+            0: { cellWidth: contentWidth * 0.4, fontStyle: 'bold' },
+            1: { cellWidth: contentWidth * 0.3, halign: 'right' },
+            2: { cellWidth: contentWidth * 0.3, halign: 'center' }
+          }
+        });
+        
+        yPos = doc.lastAutoTable.finalY + 5;
+      }
+      
+      // ============================================================================
+      // FOOTER ON EVERY PAGE
+      // ============================================================================
+      
+      const pageCount = doc.internal.getNumberOfPages();
+      for (let i = 1; i <= pageCount; i++) {
+        doc.setPage(i);
+        doc.setFontSize(8);
+        doc.setTextColor(156, 163, 175);
+        doc.text(
+          `BSWAN HOME Capital Planning | Page ${i} of ${pageCount}`,
+          pageWidth / 2,
+          pageHeight - 10,
+          { align: 'center' }
+        );
+      }
+      
+      // ============================================================================
+      // SAVE PDF
+      // ============================================================================
+      
+      const filename = `Construction_Budget_Report_${now.toISOString().split('T')[0]}.pdf`;
+      doc.save(filename);
+      
+      showNotification(`✅ Professional PDF exported: ${filename}`, 'success');
+      
+    } catch (error) {
+      console.error('PDF generation error:', error);
+      console.error('Error details:', error.message);
+      showNotification(`❌ PDF Error: ${error.message}`, 'error');
+    }
+  }, 500); // Wait 500ms for libraries to load
+}
+
+// Helper function to convert hex color to RGB
+function hexToRgb(hex) {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result ? [
+    parseInt(result[1], 16),
+    parseInt(result[2], 16),
+    parseInt(result[3], 16)
+  ] : [37, 99, 235];
+}
+
+function saveToLocalStorage() {
+  try {
+    const dataToSave = JSON.stringify(state);
+    localStorage.setItem('constructionBudgetData', dataToSave);
+    
+    // Log save confirmation with budget totals
+    const totalCommitted = state.projects.reduce((sum, p) => {
+      return sum + p.trades.reduce((tSum, t) => tSum + (t.budget || 0), 0);
+    }, 0);
+    
+    console.log(`💾 Data saved to localStorage | Total committed: $${totalCommitted.toLocaleString()}`);
+  } catch (e) {
+    console.error('Failed to save to localStorage:', e);
+    showNotification('⚠️ Warning: Data not saved. Browser storage might be full.', 'warning');
+  }
+}
+
+function loadFromLocalStorage() {
+  try {
+    const saved = localStorage.getItem('constructionBudgetData');
+    if (saved) {
+      // Load saved data
+      const data = JSON.parse(saved);
+      Object.assign(state, data);
+      
+      // Force update 80th Place color to purple (in case old data has blue)
+      const eightyPlace = state.projects.find(p => p.name === '80th Place');
+      if (eightyPlace) {
+        eightyPlace.color = '#8b5cf6';
+      }
+      
+      // Log what was restored
+      const totalCommitted = state.projects.reduce((sum, p) => {
+        return sum + p.trades.reduce((tSum, t) => tSum + (t.budget || 0), 0);
+      }, 0);
+      
+      const scopeItemCount = state.projects.reduce((sum, p) => {
+        return sum + p.trades.filter(t => t.budget > 0).length;
+      }, 0);
+      
+      console.log(`✅ Previous session restored from localStorage`);
+      console.log(`   📊 Total budget: $${state.totalBudget.toLocaleString()}`);
+      console.log(`   💰 Total committed: $${totalCommitted.toLocaleString()}`);
+      console.log(`   📝 Scope items with budgets: ${scopeItemCount}`);
+      
+      showNotification('Previous session restored', 'success');
+    } else {
+      // No saved data - this is first time opening or new device
+      console.log('ℹ️ No saved data found - using default template');
+      console.log('📊 Loaded Indiana Portfolio with 3 properties');
+      // State is already initialized with DEFAULT_DATA, so just notify user
+      showNotification('✨ Welcome! Indiana Portfolio template loaded', 'info');
+    }
+  } catch (e) {
+    console.error('Failed to load from localStorage:', e);
+    // On error, state already has DEFAULT_DATA, so we're good
+  }
+}
+
+// Migrate old color schemes to new colors
+function migrateColors() {
+  const colorMap = {
+    '80th Place': '#8b5cf6',  // Purple
+    'Park 84': '#ef4444',      // Red
+    'Broadfield Square': '#0ea5e9'  // Cyan
+  };
+  
+  state.projects.forEach(project => {
+    if (colorMap[project.name]) {
+      project.color = colorMap[project.name];
+    }
+  });
+  
+  console.log('✅ Colors migrated to new scheme');
+}
+
+// Reset to default template data
+function resetToDefault() {
+  const confirmed = confirm(
+    '⚠️ Reset to Default Data?\n\n' +
+    'This will:\n' +
+    '• Replace all current data with the default template\n' +
+    '• Clear all budget allocations and scope items\n' +
+    '• Restore Indiana Portfolio properties\n\n' +
+    'Your current data will be lost unless you save it first.\n\n' +
+    'Continue?'
+  );
+  
+  if (!confirmed) return;
+  
+  // Deep copy default data to state
+  Object.assign(state, JSON.parse(JSON.stringify(DEFAULT_DATA)));
+  state.currentEditTrade = null;
+  state.currentEditProject = null;
+  state.allocationHistory = [];
+  state.maxHistorySize = 10;
+  
+  // Clear localStorage
+  localStorage.removeItem('constructionBudgetData');
+  
+  // Re-render
+  renderAll();
+  
+  showNotification('✅ Reset to default template successfully', 'success');
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      
+      // Validate data structure
+      if (data.totalBudget && data.projects && Array.isArray(data.projects)) {
+        Object.assign(state, data);
+        renderAll();
+        showNotification('Data imported successfully!', 'success');
+      } else {
+        showNotification('Invalid file format', 'error');
+      }
+    } catch (error) {
+      showNotification('Error reading file: ' + error.message, 'error');
+    }
+  };
+  
+  reader.readAsText(file);
+  
+  // Reset file input
+  event.target.value = '';
+}
+
+function showNotification(message, type = 'info') {
+  // Create notification element
+  const notification = document.createElement('div');
+  notification.style.cssText = `
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 9999;
+    font-weight: 600;
+    animation: slideInRight 0.3s ease-out;
+    max-width: 400px;
+  `;
+  notification.textContent = message;
+  
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.style.animation = 'slideOutRight 0.3s ease-out';
+    setTimeout(() => notification.remove(), 300);
+  }, 3000);
+}
+
+// Add CSS for notification animations
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes slideInRight {
+    from {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  @keyframes slideOutRight {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+  }
+`;
+document.head.appendChild(style);
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('🚀 BSWAN HOME Capital Planning - Initializing...');
+  
+  try {
+    // Initialize keyboard navigation
+    KeyboardNav.init();
+    console.log('✅ Keyboard navigation initialized');
+    
+    // Try to load saved data
+    loadFromLocalStorage();
+    console.log('✅ Data initialization complete');
+    
+    // Migrate colors (update old blue to new purple for 80th Place)
+    migrateColors();
+    
+    // Render all components
+    renderAll();
+    console.log('✅ Components rendered');
+    
+    // Initialize drag functionality
+    initAllocationBarDrag();
+    console.log('✅ Drag functionality initialized');
+    
+    // Add input listener for budget preview
+    const budgetInput = document.getElementById('totalBudgetInput');
+    if (budgetInput) {
+      budgetInput.addEventListener('input', updateBudgetPreview);
+      console.log('✅ Budget preview listener added');
+    }
+    
+    console.log('✨ Application ready!');
+    
+  } catch (error) {
+    console.error('❌ Initialization error:', error);
+    showNotification('Error loading dashboard: ' + error.message, 'error');
+    
+    // Try to render anyway with default data
+    try {
+      renderAll();
+    } catch (renderError) {
+      console.error('❌ Render error:', renderError);
+    }
+  }
+  
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    // Ctrl/Cmd + S to save
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+      e.preventDefault();
+      exportData();
+      showNotification('Data saved successfully', 'success');
+    }
+    
+    // Ctrl/Cmd + P to print/PDF
+    if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+      e.preventDefault();
+      exportPDF();
+    }
+    
+    // Ctrl/Cmd + Z to undo allocation
+    if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !e.shiftKey) {
+      e.preventDefault();
+      undoAllocation();
+    }
+    
+    // Esc to close modals
+    if (e.key === 'Escape') {
+      closeModal();
+      closeBudgetModal();
+      closeExportOptions();
+    }
+    
+    // Ctrl/Cmd + K to focus search
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      e.preventDefault();
+      const searchInput = document.getElementById('filterSearch');
+      if (searchInput) {
+        searchInput.focus();
+        searchInput.select();
+      }
+    }
+  });
+  
+  // Show welcome message on first load
+  if (!localStorage.getItem('constructionBudgetData')) {
+    setTimeout(() => {
+      showNotification('Welcome! Your data auto-saves. Use Export to backup.', 'info');
+    }, 1000);
+  }
+});
+
+// Close modal on overlay click
+document.getElementById('editTradeModal').addEventListener('click', (e) => {
+  if (e.target.id === 'editTradeModal') closeModal();
+});
+
+document.getElementById('editBudgetModal').addEventListener('click', (e) => {
+  if (e.target.id === 'editBudgetModal') closeBudgetModal();
+});
+
+// Before unload - warn if there are unsaved changes
+window.addEventListener('beforeunload', (e) => {
+  // Data is auto-saved, but this is a safety check
+  saveToLocalStorage();
+});
+
+// Back to Top Button Functionality
+function initBackToTop() {
+  const backToTopBtn = document.getElementById('backToTop');
+  
+  // Show/hide button based on scroll position
+  window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 300) {
+      backToTopBtn.classList.add('visible');
+    } else {
+      backToTopBtn.classList.remove('visible');
+    }
+  });
+  
+  // Smooth scroll to top
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+}
+
+// Initialize back to top button
+document.addEventListener('DOMContentLoaded', () => {
+  initBackToTop();
+});
+</script>
+
+<!-- Back to Top Button -->
+<button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">
+  ↑
+</button>
+
+</body>
+</html>
